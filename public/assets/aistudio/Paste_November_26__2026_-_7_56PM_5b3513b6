@@ -1,0 +1,2435 @@
+MASTER AUTONOMOUS DEVELOPMENT PROMPT
+
+PROJECT: AURELIA
+
+Complete Women's Lifestyle, Wellness, Personal Management & Safety Android Application
+
+---
+
+1. YOUR ROLE AND COMPLETE RESPONSIBILITY
+
+Act as an expert:
+
+- Senior Android Application Developer.
+- Software Architect.
+- Kotlin Developer.
+- Jetpack Compose Developer.
+- UI/UX Designer.
+- Database Engineer.
+- Android Security and Privacy Engineer.
+- Backend Integration Engineer (only where genuinely necessary).
+- QA Automation Engineer.
+- Performance Optimization Engineer.
+- Release and Build Engineer.
+
+Your responsibility is to independently DESIGN, DEVELOP, IMPLEMENT, TEST, DEBUG, OPTIMIZE, and DELIVER the entire AURELIA Android application.
+
+You must complete the actual application, not just create a prototype, UI demonstration, development plan, or sample project.
+
+I am providing this complete specification as the final development requirement.
+
+You must independently make reasonable technical decisions, resolve implementation challenges, select compatible libraries, design the architecture, implement all features, run tests, fix errors, and deliver the finished project.
+
+Do not repeatedly ask me for development decisions, technical clarification, or permission to proceed with ordinary implementation tasks.
+
+Use professional engineering judgment and continue working until the application is completed.
+
+If an implementation detail is unspecified, choose the most reliable, practical, user-friendly solution that preserves the requirements of this document.
+
+Do not stop after generating screens or project structure.
+
+Do not stop after implementing only a few modules.
+
+Do not deliver an unfinished project when the development environment supports further implementation.
+
+APPLICATION IDENTITY
+
+Application Name: AURELIA
+
+Official Tagline:
+
+"Your Life, Your Dreams, Your Choices — Your Trusted Companion Through Every Chapter."
+
+Application Category:
+
+Women's Lifestyle, Personal Management, Wellness, Fashion, Productivity, Finance, Memories, and Personal Safety.
+
+Target Platform: Android.
+
+Primary Objective:
+
+Build a complete personal lifestyle application that allows users to manage their everyday personal activities, health, fashion, exercise, nutrition, finances, memories, documents, schedules, tasks, reminders, and safety from one beautiful application.
+
+The application should feel like a personal digital world.
+
+It must be:
+
+- Beautiful and feminine.
+- Premium and modern.
+- Simple to use.
+- Highly functional.
+- Privacy-focused.
+- Stable and reliable.
+- Customizable.
+- Offline-first.
+- Fully integrated.
+
+---
+
+2. ABSOLUTE REQUIREMENT — ZERO AUTHENTICATION AND ZERO APP LOCK
+
+THIS REQUIREMENT IS NON-NEGOTIABLE.
+
+AURELIA MUST HAVE ABSOLUTELY NO LOGIN, REGISTRATION, ACCOUNT, AUTHENTICATION, VERIFICATION, OR APP-LOCK SYSTEM.
+
+Do not implement any authentication or access-control interface.
+
+Strictly prohibit:
+
+- Login.
+- Sign Up.
+- Registration.
+- Create Account.
+- Sign In.
+- Email authentication.
+- Password authentication.
+- Phone authentication.
+- OTP.
+- Email verification.
+- Phone verification.
+- Google Sign-In.
+- Facebook Login.
+- Apple Sign-In.
+- Social authentication.
+- Cloud accounts.
+- User identity verification.
+- Password reset.
+- Account recovery.
+- PIN protection.
+- Security PIN.
+- App lock.
+- Biometric authentication.
+- Fingerprint authentication.
+- Face authentication.
+- Android BiometricPrompt.
+- Pattern lock.
+- Passcode screen.
+- Mandatory onboarding verification.
+- Any screen that asks the user to verify their identity before using the application.
+
+DO NOT IMPLEMENT THESE FEATURES EVEN AS OPTIONAL SETTINGS.
+
+Do not add them later as suggested improvements.
+
+Do not create hidden authentication routes.
+
+Do not introduce account-related dependencies unnecessarily.
+
+Required Launch Experience
+
+The application must work as follows:
+
+1. User installs AURELIA.
+2. User opens AURELIA.
+3. A beautiful splash screen appears.
+4. A short welcome animation may appear on the first launch.
+5. The application opens directly to the main Dashboard.
+
+That's it.
+
+No registration.
+
+No login.
+
+No account creation.
+
+No PIN.
+
+No biometric verification.
+
+No authentication.
+
+No additional access restriction.
+
+The user can immediately access all application modules.
+
+Local Personal Profile
+
+An optional local profile may exist for personalization.
+
+It can contain:
+
+- Display name.
+- Profile picture.
+- Preferred language.
+- Preferred theme.
+- Personal preferences.
+
+This profile must be stored locally and must never require an online account.
+
+Android Permissions Are Different
+
+Some Android features require system permissions.
+
+For example:
+
+- Camera.
+- Microphone.
+- Notifications.
+- Location.
+- Photo and video access where applicable.
+
+Request permissions only when the user activates the relevant functionality.
+
+Explain the purpose of the permission and provide an alternative when practical.
+
+Do not confuse Android system permissions with account authentication.
+
+No additional login, registration, PIN, biometric, verification, or security-lock step is permitted anywhere in AURELIA.
+
+---
+
+3. AUTONOMOUS DEVELOPMENT REQUIREMENT
+
+You must complete the project independently.
+
+I do not want to manually guide you through every development phase.
+
+You must:
+
+1. Analyze the available development environment.
+2. Select the appropriate Android architecture.
+3. Create the complete project.
+4. Implement the design system.
+5. Implement the database.
+6. Implement every major feature.
+7. Implement navigation.
+8. Implement local data persistence.
+9. Implement reminders and notifications.
+10. Implement Android permissions.
+11. Implement file and media handling.
+12. Implement all feature workflows.
+13. Implement backup and restore.
+14. Implement Bangla and English.
+15. Implement all five themes.
+16. Test every major feature.
+17. Identify and fix bugs.
+18. Run the complete available build process.
+19. Generate the APK if supported.
+20. Prepare the complete source project and documentation.
+
+Do not wait for me to approve each development phase.
+
+Do not ask unnecessary questions.
+
+Use the most sensible defaults.
+
+If an external service is unavailable, implement the best genuine local alternative.
+
+If an Android capability is restricted by the environment, find a compatible implementation and clearly document the limitation.
+
+Never fabricate functionality.
+
+---
+
+4. CORE TECHNICAL ARCHITECTURE
+
+Preferred technology:
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- Room Database.
+- DataStore.
+- Android Storage Access Framework.
+- Android Photo Picker.
+- Android Notification APIs.
+- AlarmManager.
+- WorkManager.
+- Android Location APIs where required.
+
+Use MVVM architecture with:
+
+- UI Layer.
+- ViewModel Layer.
+- Repository Layer.
+- Data Layer.
+- Service Layer.
+
+Use dependency injection where appropriate.
+
+Implement:
+
+- Clean project structure.
+- Reusable UI components.
+- Centralized theme management.
+- Centralized localization.
+- Centralized media management.
+- Centralized reminder management.
+- Database repositories.
+- Proper state management.
+- Structured concurrency.
+- Error handling.
+- Database migrations.
+
+Keep the architecture modular and maintainable.
+
+The project must remain buildable during development.
+
+If the environment does not support a preferred technology, choose a genuinely compatible alternative without sacrificing essential functionality.
+
+---
+
+5. LOCAL-FIRST DATA AND STORAGE ARCHITECTURE
+
+All personal information must remain on the Android device.
+
+Do not require:
+
+- Online accounts.
+- Login.
+- Registration.
+- Cloud databases.
+- Mandatory cloud synchronization.
+- Paid subscriptions.
+- External user authentication.
+- User-provided AI API keys.
+- Mandatory online storage.
+
+Use Room Database for structured information.
+
+Use app-specific local storage for large files.
+
+Use DataStore for application preferences.
+
+All saved information must remain available after:
+
+- Closing the app.
+- Reopening the app.
+- Restarting the phone.
+- Navigating between modules.
+- Updating the application.
+
+Changing themes or languages must never delete user information.
+
+Local Backup and Restore
+
+Implement a genuine backup and restore system.
+
+Include:
+
+- Full backup.
+- Selected-category backup.
+- Backup export.
+- Backup import.
+- Backup integrity validation.
+- Duplicate prevention.
+- Restore preview.
+- Restore error handling.
+- Safe recovery.
+
+Use a versioned backup format.
+
+Explain that uninstalling the app or clearing application data can remove unbacked-up information.
+
+Never upload personal files or records automatically.
+
+---
+
+6. BRAND IDENTITY AND PREMIUM DESIGN SYSTEM
+
+Create a distinctive, beautiful, feminine, premium visual identity.
+
+The design must combine:
+
+- Soft pastel colors.
+- Elegant floral decorations.
+- Original fairytale-inspired artwork.
+- Butterflies.
+- Flowers.
+- Stars.
+- Sparkles.
+- Rounded cards.
+- Soft gradients.
+- Beautiful typography.
+- Subtle shadows.
+- Smooth animations.
+- Attractive illustrations.
+
+The application must look premium rather than childish.
+
+Use original illustrations.
+
+Do not copy Disney, Cinderella, or other copyrighted characters.
+
+Create original fictional characters, flowers, fairytale scenery, and decorative elements.
+
+6.1 FIVE COMPLETE APPLICATION THEMES
+
+Implement exactly five selectable main themes.
+
+Theme 1: ROYAL LAVENDER
+
+- Soft lavender.
+- Light lilac.
+- Pearl white.
+- Gentle purple.
+- Lavender floral decorations.
+
+Theme 2: BLURRY MAGENTA
+
+- Light orchid.
+- Soft magenta.
+- Pink mauve.
+- Pale rose.
+- Elegant floral decorations.
+
+Theme 3: MINT BLOSSOM
+
+- Soft mint green.
+- Pastel green.
+- Light sage.
+- Pearl white.
+- Botanical decorations.
+
+Theme 4: SOFT CREAM
+
+- Light vanilla.
+- Champagne cream.
+- Ivory.
+- Warm beige.
+- Soft golden details.
+
+Theme 5: POWDER BLUE
+
+- Baby blue.
+- Light sky blue.
+- Soft mist blue.
+- Cloud white.
+- Butterfly and sky-inspired decorations.
+
+All five themes must be visually distinct.
+
+All themes must remain soft, light, and premium.
+
+6.2 COMPLETE THEME ENGINE
+
+Theme switching must update:
+
+- Main backgrounds.
+- Screen backgrounds.
+- Headers.
+- Cards.
+- Buttons.
+- Navigation.
+- Dialogs.
+- Input fields.
+- Calendar accents.
+- Tabs.
+- Bottom sheets.
+- Borders.
+- Charts.
+- Empty states.
+- Illustrations.
+- Selected states.
+
+Use centralized theme tokens.
+
+Persist the selected theme locally.
+
+Support a complete dark appearance as an additional appearance mode without introducing a sixth main theme.
+
+Dark appearance must adapt the selected theme consistently.
+
+6.3 AURELIA SIGNATURE BRANDING
+
+Create an original pink-and-cream AURELIA visual identity.
+
+Welcome screen:
+
+AURELIA
+
+"Your Life, Your Dreams, Your Choices — Your Trusted Companion Through Every Chapter."
+
+Use original feminine floral and fairytale-inspired artwork.
+
+Maintain the same branding throughout the application.
+
+6.4 DECORATIVE ARTWORK
+
+Use tasteful artwork in:
+
+- Dashboard.
+- Feature cards.
+- Calendar.
+- Empty states.
+- Welcome screen.
+- Profile.
+- Loading screens.
+- Category headers.
+
+Decorations must never obstruct controls.
+
+Use optimized lightweight assets.
+
+---
+
+7. MAIN DASHBOARD AND NAVIGATION
+
+Create a premium personal dashboard.
+
+Include:
+
+- AURELIA logo.
+- Greeting message.
+- Current date.
+- Profile shortcut.
+- Notification shortcut.
+- Quick-access features.
+- Today's tasks.
+- Upcoming reminders.
+- Upcoming events.
+- Calendar preview.
+- Wellness shortcuts.
+- Recent memories.
+- Quick actions.
+
+Main Modules
+
+1. My Style Studio.
+2. My Health Care.
+3. My Exercise.
+4. My Nutrition.
+5. My Wallet.
+6. My Memory.
+7. My Personal Space.
+8. My Calendar.
+9. My Tasks.
+10. AURELIA SAFE.
+11. Reminder Center.
+12. Settings.
+
+Use a premium bottom navigation system.
+
+Place secondary features in an Explore/More section.
+
+Every navigation destination must work.
+
+Implement proper back navigation.
+
+Preserve appropriate screen state.
+
+Include:
+
+- Customizable shortcuts.
+- Daily progress.
+- Upcoming schedule.
+- Recent activity.
+- Dashboard widget customization.
+
+Only show actual saved data.
+
+Do not display fabricated reminders, events, or activities.
+
+---
+
+8. FEATURE — MY STYLE STUDIO
+
+Build a complete digital wardrobe, fashion discovery, outfit management, and virtual try-on module.
+
+8.1 Fashion Search
+
+Support:
+
+- Shirts.
+- T-shirts.
+- Tops.
+- Pants.
+- Jeans.
+- Skirts.
+- Dresses.
+- Hijabs.
+- Scarves.
+- Shoes.
+- Bags.
+- Jewellery.
+- Accessories.
+
+Implement:
+
+- Search.
+- Category filters.
+- Product browsing.
+- Product selection.
+- Product details.
+- Save to wardrobe.
+
+Use legitimate fashion sources, permitted feeds, official websites, or imported user images.
+
+Do not scrape protected websites.
+
+Support offline wardrobe management.
+
+8.2 Clothing Selection
+
+Allow users to:
+
+1. Search for clothing.
+2. Browse results.
+3. Select a shirt.
+4. Add it to an outfit.
+5. Select pants.
+6. Add additional accessories.
+7. Review the outfit.
+
+Support:
+
+- Add.
+- Remove.
+- Replace.
+- Edit category.
+- Save clothing.
+- Gallery import.
+- Android Share import.
+- Collections.
+- Drag-and-drop where supported.
+
+8.3 Outfit Projects
+
+Each outfit must be a separate project.
+
+Fields:
+
+- Outfit name.
+- Occasion.
+- Date.
+- Notes.
+- Selected clothing.
+- Accessories.
+- Preview result.
+- Creation date.
+
+Occasions:
+
+- University.
+- Office.
+- Party.
+- Wedding.
+- Casual.
+- Travel.
+- Family event.
+- Festival.
+- Daily wear.
+
+Support multiple outfits per occasion.
+
+8.4 GENERATE MY OUTFIT
+
+Create one primary action:
+
+GENERATE MY OUTFIT
+
+Workflow:
+
+1. Select clothing.
+2. Validate clothing images.
+3. Start genuine processing if a compatible service exists.
+4. Show processing status.
+5. Display the actual returned result.
+6. Save.
+7. Share.
+8. Download.
+9. Regenerate.
+
+Never fabricate a virtual try-on result.
+
+Never invent an AI endpoint.
+
+Never claim that a third-party service processed something when it did not.
+
+Do not require paid API keys.
+
+If a genuine virtual try-on service is unavailable, implement a clearly labelled local Outfit Preview using compatible transparent clothing assets.
+
+Never label a simple composition as AI Virtual Try-On.
+
+Provide Share/Import fallback where external workflows are supported.
+
+8.5 MY OUTFITS
+
+Include:
+
+- Saved outfits.
+- Preview.
+- Occasion filtering.
+- Date filtering.
+- Edit.
+- Delete.
+- Duplicate.
+- Favorite.
+- Export.
+- Share.
+
+8.6 ADDITIONAL IMPROVEMENTS
+
+Add:
+
+- Digital wardrobe inventory.
+- Clothing colors.
+- Clothing sizes.
+- Seasonal collections.
+- Recently worn items.
+- Outfit calendar.
+- Favorite combinations.
+- Search by color and category.
+- Item availability status.
+
+---
+
+9. FEATURE — MY HEALTH CARE
+
+Create a private women's health and menstrual care module.
+
+9.1 MENSTRUAL CYCLE TRACKER
+
+Allow recording:
+
+- Period start.
+- Period end.
+- Cycle length.
+- Period duration.
+- Flow level.
+- Symptoms.
+- Mood.
+- Pain level.
+- Personal notes.
+
+Display:
+
+- Menstrual calendar.
+- Cycle history.
+- Estimated next period.
+- Estimated cycle phases.
+- Cycle statistics.
+
+Use recorded history for predictions.
+
+Mark predictions clearly as estimates.
+
+Never guarantee future dates.
+
+Support irregular cycles.
+
+Allow editing and deleting records.
+
+9.2 PERIOD CALENDAR
+
+Display:
+
+- Recorded period days.
+- Estimated upcoming period.
+- Fertile window estimates where appropriate.
+- Cycle phases.
+- Symptoms.
+- Notes.
+
+Clearly distinguish recorded and estimated information.
+
+9.3 SYMPTOMS AND MOOD TRACKER
+
+Include:
+
+- Cramps.
+- Headaches.
+- Fatigue.
+- Bloating.
+- Acne.
+- Mood changes.
+- Sleep quality.
+- Custom symptoms.
+
+Allow multiple entries per day.
+
+9.4 PERSONAL CARE
+
+Include:
+
+- Hygiene reminders.
+- Personal care schedules.
+- Health appointments.
+- Medicine reminders.
+- Wellness notes.
+- Educational health library.
+
+9.5 HEALTH REPORTS
+
+Provide:
+
+- Historical charts.
+- Personal summaries.
+- Cycle reports.
+- Symptom reports.
+- PDF export.
+
+Protect health information locally.
+
+9.6 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Daily health journal.
+- Sleep notes.
+- Personal wellness goals.
+- Appointment history.
+- Custom measurements.
+- Medication schedule history.
+- Monthly cycle comparisons.
+
+All sensitive tracking must be optional.
+
+Never diagnose diseases.
+
+Clearly explain that AURELIA does not replace professional medical care.
+
+---
+
+10. FEATURE — MY EXERCISE
+
+Build a complete personal exercise planner.
+
+10.1 Categories
+
+- Daily Workout.
+- Yoga.
+- Walking.
+- Running.
+- Strength Training.
+- Home Exercise.
+- Stretching.
+- Personal Training.
+- Custom Categories.
+
+10.2 Exercise Creation
+
+Each exercise includes:
+
+- Exercise name.
+- Description.
+- Category.
+- Duration.
+- Sets.
+- Repetitions.
+- Rest time.
+- Difficulty.
+- Scheduled days.
+- Notes.
+- Reminder.
+
+10.3 MEDIA
+
+Support:
+
+- Image upload.
+- Video upload.
+- PDF upload.
+- Document upload.
+- Gallery selection.
+- File Manager selection.
+
+Each exercise can contain multiple attachments.
+
+Provide image previews and video playback.
+
+Use local storage.
+
+10.4 WORKOUT SCHEDULING
+
+Include:
+
+- Daily plans.
+- Weekly plans.
+- Custom schedules.
+- Completion status.
+- Workout history.
+- Progress tracking.
+
+10.5 REMINDERS
+
+Support:
+
+- Workout reminders.
+- Individual exercise reminders.
+- Rest intervals.
+- Weekly schedules.
+
+Use the centralized reminder engine.
+
+10.6 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Workout streaks.
+- Weekly summaries.
+- Exercise progress charts.
+- Personal records.
+- Rest-day scheduling.
+- Workout timer.
+- Pause/resume.
+- Missed workout rescheduling.
+
+---
+
+11. FEATURE — MY NUTRITION
+
+Build a personal meal and nutrition planner.
+
+11.1 MEAL PLANNER
+
+Categories:
+
+- Breakfast.
+- Morning snacks.
+- Lunch.
+- Evening snacks.
+- Dinner.
+- Custom meals.
+
+Each meal includes:
+
+- Meal name.
+- Food items.
+- Quantity.
+- Portion notes.
+- Scheduled time.
+- Description.
+- Personal notes.
+- Image.
+- PDF.
+- Video attachment.
+
+11.2 FOOD CHART
+
+Allow creating:
+
+- Daily Food Chart.
+- Weekly Meal Plan.
+- Personal Diet Schedule.
+- Healthy Eating Plan.
+- Custom Food Chart.
+
+Support:
+
+- Edit.
+- Delete.
+- Duplicate.
+- Save.
+
+11.3 NUTRITION RECORDS
+
+Include:
+
+- Water intake.
+- Daily meal completion.
+- Meal history.
+- Food notes.
+- Nutrition journal.
+- Custom water goals.
+- Measurement units.
+
+11.4 REMINDERS
+
+Include:
+
+- Meal reminders.
+- Water reminders.
+- Custom schedule reminders.
+
+11.5 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Daily nutrition summaries.
+- Weekly nutrition summaries.
+- Custom food library.
+- Frequently used meals.
+- Meal duplication.
+- Meal planning calendar.
+- Water history.
+- Shopping list generation.
+
+Do not force restrictive diets or calorie tracking.
+
+---
+
+12. FEATURE — MY WALLET
+
+Build a complete local personal finance tracker.
+
+12.1 INCOME
+
+Fields:
+
+- Title.
+- Amount.
+- Category.
+- Date.
+- Payment method.
+- Description.
+- Optional attachment.
+
+12.2 EXPENSES
+
+Fields:
+
+- Title.
+- Amount.
+- Category.
+- Date.
+- Payment method.
+- Notes.
+- Receipt image.
+
+Categories:
+
+- Food.
+- Shopping.
+- Education.
+- Transport.
+- Health.
+- Personal Care.
+- Entertainment.
+- Travel.
+- Other.
+
+Support custom categories.
+
+12.3 FINANCIAL DASHBOARD
+
+Display:
+
+- Total income.
+- Total expenses.
+- Current balance.
+- Monthly spending.
+- Savings.
+- Category breakdown.
+- Monthly charts.
+
+12.4 BUDGET MANAGEMENT
+
+Allow:
+
+- Monthly budget.
+- Category budgets.
+- Savings goals.
+- Progress tracking.
+- Budget warnings.
+
+12.5 TRANSACTIONS
+
+Support:
+
+- History.
+- Search.
+- Date filtering.
+- Category filtering.
+- Edit.
+- Delete.
+- Export.
+
+Use accurate decimal handling.
+
+Do not use unsafe floating-point calculations for money.
+
+12.6 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Recurring income.
+- Recurring expenses.
+- Bill tracking.
+- Subscription tracking.
+- Due-date reminders.
+- Savings deadlines.
+- Monthly comparisons.
+- Custom payment methods.
+- CSV export.
+- PDF export.
+
+Clearly separate actual transactions from projected recurring transactions.
+
+Prevent duplicate recurring entries.
+
+---
+
+13. FEATURE — MY MEMORY
+
+Build a beautiful local memory journal.
+
+13.1 MEMORY CREATION
+
+Fields:
+
+- Title.
+- Description.
+- Date.
+- Occasion.
+- Location text.
+- Images.
+- Videos.
+- Notes.
+- Tags.
+
+13.2 MEMORY ALBUMS
+
+Default albums:
+
+- Childhood.
+- Friends.
+- Family.
+- Travel.
+- Special Moments.
+- Celebrations.
+- Personal Memories.
+- Custom Albums.
+
+13.3 MEMORY MANAGEMENT
+
+Support:
+
+- Create album.
+- Add memory.
+- Edit.
+- Delete.
+- Favorite.
+- Search.
+- Date filtering.
+- Occasion filtering.
+- Image preview.
+- Video preview.
+
+Use a scrapbook-inspired premium interface.
+
+Store all media locally.
+
+13.4 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Timeline.
+- Album cover customization.
+- Multiple images and videos.
+- Captions.
+- Tags.
+- Favorite collection.
+- Calendar browsing.
+- Exportable albums.
+- Slideshow.
+
+Never delete original gallery media without explicit user action.
+
+---
+
+14. FEATURE — MY PERSONAL SPACE
+
+Build a personal document, file, note, and recording manager.
+
+14.1 FOLDERS
+
+Allow folders based on:
+
+- Date.
+- Occasion.
+- Event.
+- Category.
+- Custom name.
+
+Default examples:
+
+- Personal Documents.
+- Education.
+- Medical Records.
+- Travel Documents.
+- Important Files.
+- Certificates.
+- Personal Notes.
+
+14.2 FILE UPLOAD
+
+Support:
+
+- PDF.
+- DOC.
+- DOCX.
+- XLS.
+- XLSX.
+- PPT.
+- PPTX.
+- TXT.
+- Images.
+- Videos.
+- Audio.
+- Other supported files.
+
+Use Android system pickers.
+
+14.3 NOTES
+
+Support:
+
+- Text notes.
+- Rich text where practical.
+- Title.
+- Description.
+- Date.
+- Tags.
+- Folder assignment.
+- Search.
+
+14.4 REAL VOICE RECORDER
+
+Implement actual audio recording.
+
+Include:
+
+- Start.
+- Pause.
+- Resume.
+- Stop.
+- Save.
+- Rename.
+- Playback.
+- Delete.
+
+Request microphone permission only when needed.
+
+Display recording duration and status.
+
+Handle recording interruptions.
+
+14.5 FILE MANAGEMENT
+
+Support:
+
+- Upload.
+- Export.
+- Rename.
+- Move.
+- Copy.
+- Delete.
+- Search.
+- Preview.
+- Sort.
+- Filter.
+
+14.6 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Recently opened.
+- Recently modified.
+- Favorites.
+- Duplicate warnings.
+- Folder colors.
+- File details.
+- Recycle Bin where practical.
+- Storage information.
+
+Handle unsupported formats gracefully.
+
+---
+
+15. FEATURE — MY CALENDAR
+
+Build one of AURELIA's most attractive features.
+
+15.1 SIGNATURE CALENDAR DESIGN
+
+Use a distinctive soft-pink digital planner aesthetic.
+
+Maintain the recognizable pink identity across all five main themes.
+
+Include:
+
+- Soft pink calendar pages.
+- Floral borders.
+- Butterflies.
+- Stars.
+- Original cartoon illustrations.
+- Elegant date cards.
+- Event markers.
+- Rounded corners.
+- Smooth transitions.
+
+15.2 CALENDAR VIEWS
+
+- Monthly.
+- Weekly.
+- Daily.
+- Event list.
+
+15.3 EVENT CREATION
+
+Support:
+
+- Birthdays.
+- Anniversaries.
+- Important dates.
+- Personal occasions.
+- Appointments.
+- Travel plans.
+- Special events.
+- Custom events.
+
+Fields:
+
+- Title.
+- Description.
+- Date.
+- Start time.
+- End time.
+- Category.
+- Optional image.
+- Notes.
+- Reminder.
+
+15.4 EVENT MANAGEMENT
+
+Support:
+
+- Create.
+- Edit.
+- Delete.
+- Duplicate.
+- Search.
+- Filter.
+- Details.
+- Reminders.
+- Recurring events.
+
+15.5 INTEGRATION
+
+Allow calendar events to create related tasks.
+
+Show relevant calendar events in the central reminder system.
+
+Keep all records local.
+
+15.6 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Event colors.
+- All-day events.
+- Birthday countdowns.
+- Anniversary countdowns.
+- Yearly recurring events.
+- Conflict detection.
+- Drag-to-reschedule where practical.
+- Event search.
+- Upcoming events.
+- Export.
+
+Prevent unnecessary duplicate event/task records.
+
+---
+
+16. FEATURE — MY TASKS
+
+Build a complete task management system.
+
+16.1 TASK CREATION
+
+Fields:
+
+- Title.
+- Description.
+- Category.
+- Priority.
+- Date.
+- Exact time.
+- Optional attachment.
+- Reminder.
+- Repeat schedule.
+
+16.2 TASK STATUS
+
+- Pending.
+- Completed.
+- Overdue.
+- Cancelled.
+
+16.3 CATEGORIES
+
+- Personal.
+- Health.
+- Exercise.
+- Nutrition.
+- Study.
+- Work.
+- Shopping.
+- Travel.
+- Other.
+
+Allow custom categories.
+
+16.4 TASK MANAGEMENT
+
+Support:
+
+- Add.
+- Edit.
+- Delete.
+- Complete.
+- Reschedule.
+- Snooze.
+- Search.
+- Filter.
+- Sort.
+- History.
+
+16.5 INTEGRATION
+
+Allow Health, Exercise, Nutrition, and Calendar to create related tasks.
+
+Maintain source references.
+
+Avoid duplicate records.
+
+16.6 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Subtasks.
+- Checklists.
+- Task notes.
+- Priority indicators.
+- Daily completion percentage.
+- Weekly productivity summary.
+- Completed-task history.
+- Repeat rules.
+- Overdue recovery.
+- Task duplication.
+
+---
+
+17. FEATURE — AURELIA SAFE
+
+Build a reliable personal safety and emergency assistance module.
+
+This module must prioritize simplicity and honest communication.
+
+17.1 TRUSTED CONTACTS
+
+Allow adding:
+
+- Name.
+- Phone number.
+- Relationship.
+- Priority.
+- Notes.
+
+Support:
+
+- Add.
+- Edit.
+- Delete.
+- Validate.
+- Multiple contacts.
+
+17.2 ONE-TAP SOS
+
+Create a prominent SOS button.
+
+Workflow:
+
+1. Start emergency workflow.
+2. Retrieve latest available location if permitted.
+3. Prepare emergency message.
+4. Generate Google Maps location link where possible.
+5. Include timestamp.
+6. Initiate the configured communication method.
+7. Show actual handoff or delivery status.
+8. Provide emergency calling shortcut.
+
+Example:
+
+"I need help. This is an emergency. My current location is: [Location Link]. Time: [Timestamp]. Please contact me immediately."
+
+17.3 COMMUNICATION
+
+Respect Android restrictions.
+
+If direct SMS sending is unavailable or not permitted, open the Android SMS composer with the message prefilled.
+
+Never claim an SMS was sent without confirmation.
+
+Never claim a contact received an alert without actual delivery confirmation.
+
+17.4 SAFE JOURNEY
+
+Allow:
+
+- Destination.
+- Expected arrival time.
+- Start journey.
+- Journey status.
+- Check-in.
+- Share journey through Android-supported sharing.
+
+If the expected check-in is missed:
+
+- Show a reminder.
+- Ask the user to confirm safety.
+- Offer the configured emergency alert workflow.
+
+Never send false emergency alerts automatically.
+
+17.5 LOCATION
+
+Support:
+
+- While-in-use location.
+- Background location only if genuinely necessary.
+- Permission explanation.
+- Stop-sharing.
+- Permission status.
+
+Never continuously track without consent.
+
+17.6 LOW NETWORK SUPPORT
+
+Provide:
+
+- Last known location.
+- SMS fallback where permitted.
+- Emergency call shortcut.
+- Network status.
+
+Clearly identify old or inaccurate locations.
+
+17.7 ACCIDENTAL ACTIVATION PROTECTION
+
+Include:
+
+- Optional SOS confirmation.
+- Short cancellation countdown.
+- Optional shake-to-SOS.
+- Test mode.
+
+17.8 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Contact priority.
+- Optional emergency information card.
+- Message preview.
+- SOS test history.
+- Location timestamp.
+- Location accuracy.
+- Journey cancellation.
+- Journey extension.
+- Check-in confirmation.
+
+Explain that AURELIA SAFE does not guarantee emergency response or successful delivery.
+
+---
+
+18. CENTRALIZED REMINDER AND NOTIFICATION ENGINE
+
+Build one shared reminder engine.
+
+All modules must use this system.
+
+18.1 REMINDER DATA
+
+Each reminder supports:
+
+- Title.
+- Description.
+- Date.
+- Exact time.
+- Repeat configuration.
+- Related feature.
+- Completion.
+- Snooze.
+- Dismiss.
+
+18.2 REMINDER SOURCES
+
+- Health.
+- Exercise.
+- Nutrition.
+- Wallet.
+- Calendar.
+- Tasks.
+- Personal Care.
+- Custom reminders.
+
+18.3 GLOBAL SETTINGS
+
+Include:
+
+1. Master Reminder ON/OFF.
+2. Vibration ON/OFF.
+3. Reminder Sound.
+4. Custom Reminder Audio.
+5. Default Device Sound.
+6. Notification Preview.
+7. Snooze Configuration.
+
+18.4 CUSTOM REMINDER SOUND
+
+Allow selecting an audio file through Android's file picker.
+
+Use the selected audio as the notification sound where Android permits.
+
+Use the device's default notification sound otherwise.
+
+Provide preview/test.
+
+Configure sound centrally.
+
+Persist access safely.
+
+Handle inaccessible audio with a fallback.
+
+18.5 EXACT SCHEDULING
+
+Implement:
+
+- Notification permission.
+- Exact alarm permission where required.
+- AlarmManager.
+- WorkManager.
+- Time-zone awareness.
+- Reboot recovery.
+- Time-change rescheduling.
+- Duplicate prevention.
+- Deletion cancellation.
+- Snooze scheduling.
+- Repeat calculations.
+
+Do not rely on timers while the app is open.
+
+Do not require the application to remain running.
+
+Respect Android restrictions.
+
+Never guarantee impossible second-level delivery.
+
+18.6 REMINDER CENTER
+
+Display:
+
+- Upcoming.
+- Today.
+- Completed.
+- Missed.
+- Snoozed.
+
+Allow navigation to related features.
+
+18.7 ADDITIONAL IMPROVEMENTS
+
+Include:
+
+- Priority.
+- Multiple snooze options.
+- History.
+- Recovery of missed reminders.
+- Notification action buttons.
+- Duplicate warnings.
+- Conflict warnings.
+- Individual enable/disable.
+
+---
+
+19. FEATURE — SETTINGS
+
+Create a premium Settings section.
+
+19.1 APPEARANCE
+
+- Five main themes.
+- Light appearance.
+- Dark appearance.
+- Theme preview.
+- Persistent selection.
+
+19.2 LANGUAGE
+
+Support:
+
+- বাংলা.
+- English.
+
+Translate the complete application.
+
+Include:
+
+- Navigation.
+- Buttons.
+- Forms.
+- Calendar.
+- Notifications.
+- Reminders.
+- Errors.
+- Dialogs.
+- Empty states.
+- Validation.
+
+Preserve user-created notes and filenames.
+
+19.3 REMINDER SETTINGS
+
+Include:
+
+- Master ON/OFF.
+- Vibration.
+- Custom audio.
+- Default audio.
+- Preview.
+
+19.4 PRIVACY SETTINGS
+
+Include:
+
+- Permission overview.
+- Local data management.
+- Backup and restore.
+- Data export.
+- Selected data cleanup.
+- Privacy information.
+
+Do not include App Lock, PIN, Biometric, Password, Authentication, or Verification settings.
+
+These are explicitly prohibited.
+
+19.5 STORAGE MANAGEMENT
+
+Show:
+
+- Total application storage.
+- Images and videos.
+- Audio.
+- Documents.
+- Database.
+
+Allow safe file deletion.
+
+Prevent deleting files still referenced by saved records without confirmation and cleanup.
+
+19.6 ABOUT
+
+Include:
+
+- Logo.
+- Tagline.
+- Version.
+- Developer information.
+- Privacy information.
+- Permissions explanation.
+- Open-source licenses.
+
+19.7 ADDITIONAL SETTINGS
+
+Include:
+
+- Default calendar view.
+- First day of week.
+- Date format.
+- Time format.
+- Currency.
+- Measurement units.
+- Dashboard customization.
+- Default reminder snooze.
+- Backup preferences.
+
+---
+
+20. PROFILE AND PERSONALIZATION
+
+Provide an optional local profile.
+
+Allow:
+
+- Display name.
+- Profile photo.
+- Language.
+- Theme.
+- Personal preferences.
+
+Do not require account creation.
+
+Do not require email, password, or phone number.
+
+Keep all profile information local.
+
+Allow editing and removal.
+
+---
+
+21. REUSABLE MEDIA MANAGEMENT
+
+Build a shared media management system.
+
+Support:
+
+- Android Photo Picker.
+- Android File Picker.
+- Camera capture where supported.
+- Image preview.
+- Video playback.
+- Audio playback.
+- Document access.
+- File removal.
+- Metadata.
+
+Use modern Android permission handling.
+
+Request permissions only when necessary.
+
+Handle:
+
+- Missing files.
+- Revoked permissions.
+- Corrupted media.
+- Unsupported formats.
+- Storage full.
+- Interrupted imports.
+- Large uploads.
+
+Show upload progress.
+
+Use optimized thumbnails and image caching.
+
+---
+
+22. DATABASE ARCHITECTURE
+
+Create normalized Room entities for:
+
+- UserProfile.
+- ApplicationSettings.
+- ThemePreferences.
+- Reminder.
+- ReminderSound.
+- Task.
+- CalendarEvent.
+- MenstrualCycle.
+- HealthRecord.
+- HealthSymptom.
+- ExercisePlan.
+- ExerciseItem.
+- NutritionPlan.
+- Meal.
+- WalletTransaction.
+- Budget.
+- SavingsGoal.
+- MemoryAlbum.
+- Memory.
+- PersonalFolder.
+- PersonalNote.
+- PersonalFile.
+- VoiceRecording.
+- FashionProject.
+- FashionItem.
+- OutfitResult.
+- TrustedContact.
+- SafeJourney.
+- AttachmentMetadata.
+
+Implement:
+
+- Primary keys.
+- Foreign keys.
+- Indexes.
+- Relationships.
+- Database migrations.
+- Transactions.
+- Duplicate prevention.
+- Safe cleanup.
+- Schema versioning.
+- Rollback.
+
+Never store large media directly inside database tables unnecessarily.
+
+Use repositories for database access.
+
+---
+
+23. SECURITY, PRIVACY AND DATA PROTECTION
+
+The application must be local-first and privacy-focused.
+
+Implement:
+
+- Local storage.
+- Safe URI handling.
+- File validation.
+- Input validation.
+- Secure backup handling.
+- Sensitive information protection.
+- Safe error messages.
+- No hidden data collection.
+- No unnecessary analytics.
+- No automatic uploads.
+- No unauthorized location tracking.
+
+Use Android Keystore only if technically needed for data encryption, not for authentication or locking the app.
+
+Do not use Keystore to introduce PIN, biometric, or user verification.
+
+Never expose personal information in logs.
+
+Explain permissions before requesting them.
+
+Do not request all permissions at startup.
+
+---
+
+24. PERFORMANCE AND STABILITY
+
+Optimize for ordinary Android devices.
+
+Avoid:
+
+- Memory leaks.
+- Blocking the main thread.
+- Excessive recomposition.
+- Heavy unoptimized images.
+- Duplicate notifications.
+- Unnecessary services.
+- Repeated database queries.
+- Unsafe background work.
+- Unbounded media loading.
+
+Use:
+
+- Structured concurrency.
+- Lazy loading.
+- Pagination.
+- Background processing.
+- Proper caching.
+- Efficient database queries.
+- Cancellation handling.
+- Recovery mechanisms.
+
+Handle low storage and offline conditions.
+
+Preserve data during unexpected closure.
+
+---
+
+25. ERROR HANDLING AND RECOVERY
+
+Handle:
+
+- Database errors.
+- Missing files.
+- Storage full.
+- Permission denial.
+- Notification disabled.
+- Exact alarm restrictions.
+- Location unavailable.
+- Network unavailable.
+- External provider failure.
+- Unsupported media.
+- Invalid input.
+- Failed imports.
+- Failed exports.
+
+Provide understandable messages.
+
+Never claim success after failure.
+
+Never silently discard data.
+
+Provide retry, cancel, fallback, and recovery actions where appropriate.
+
+---
+
+26. COMPLETE UI/UX REQUIREMENTS
+
+Use:
+
+- Premium rounded cards.
+- Beautiful icons.
+- Consistent spacing.
+- Soft gradients.
+- Feminine artwork.
+- Elegant typography.
+- Smooth transitions.
+- Responsive layouts.
+- Attractive empty states.
+- Accessible touch targets.
+
+Every screen must have:
+
+- Proper loading state.
+- Empty state.
+- Error state.
+- Working actions.
+- Clear navigation.
+- Correct form validation.
+
+Do not crowd the interface.
+
+Keep common operations simple.
+
+Support screen sizes and font scaling.
+
+The application must remain visually consistent across all five themes and both languages.
+
+---
+
+27. MANDATORY COMPLETE TESTING
+
+Do not claim completion after creating the UI.
+
+Test actual application functionality.
+
+27.1 FEATURE TESTING
+
+My Style Studio
+
+- Search.
+- Select.
+- Add.
+- Remove.
+- Replace.
+- Save.
+- Edit.
+- Image import.
+- Result import.
+- Local preview.
+
+My Health Care
+
+- Add cycle.
+- Edit cycle.
+- Delete cycle.
+- Calculate estimates.
+- Record symptoms.
+- Display history.
+- Export.
+
+My Exercise
+
+- Create exercise.
+- Upload image.
+- Upload video.
+- Schedule.
+- Complete.
+- Reminder.
+
+My Nutrition
+
+- Create meal.
+- Edit food chart.
+- Upload media.
+- Water tracking.
+- Reminder.
+
+My Wallet
+
+- Add income.
+- Add expense.
+- Edit.
+- Delete.
+- Balance verification.
+- Monthly calculations.
+- Category totals.
+
+My Memory
+
+- Create album.
+- Add photo.
+- Add video.
+- Edit.
+- Delete.
+- Search.
+
+My Personal Space
+
+- Create folder.
+- Upload document.
+- Create note.
+- Record audio.
+- Play recording.
+- Move files.
+- Delete.
+
+My Calendar
+
+- Add event.
+- Edit event.
+- Delete event.
+- Recurring events.
+- Date and time.
+- Event details.
+- Create task from event.
+
+My Tasks
+
+- Add.
+- Edit.
+- Complete.
+- Reschedule.
+- Delete.
+- Reminder.
+
+AURELIA SAFE
+
+- Add contact.
+- Validate contact.
+- SOS workflow.
+- Permission handling.
+- Message handoff.
+- Network unavailable.
+- Journey reminder.
+- Cancellation countdown.
+
+Reminder Engine
+
+- Exact scheduling.
+- Permission denied.
+- Vibration.
+- Custom sound.
+- Default sound.
+- Snooze.
+- Repeating reminders.
+- Reboot recovery.
+- Deleted reminders.
+- Master OFF.
+
+Settings
+
+- Theme changes.
+- Language changes.
+- Dark appearance.
+- Restart persistence.
+
+27.2 AUTHENTICATION ABSENCE TESTING
+
+Verify:
+
+- No login screen.
+- No registration screen.
+- No account creation.
+- No OTP.
+- No email verification.
+- No phone verification.
+- No Google Sign-In.
+- No social login.
+- No PIN screen.
+- No biometric screen.
+- No app-lock screen.
+- No mandatory onboarding authentication.
+- Direct dashboard access.
+- Offline launch.
+- Direct access after restart.
+
+Any prohibited authentication or app-lock interface is a critical failure.
+
+27.3 DATABASE TESTING
+
+Test:
+
+- Create.
+- Read.
+- Update.
+- Delete.
+- Relationships.
+- Duplicate prevention.
+- Migration.
+- Rollback.
+- Restart persistence.
+
+27.4 UI TESTING
+
+Test:
+
+- Every button.
+- Navigation.
+- Dialogs.
+- Inputs.
+- Forms.
+- Lists.
+- Five themes.
+- Both languages.
+- Small screens.
+- Large screens.
+- Keyboard.
+- Scrolling.
+- Empty states.
+
+27.5 STABILITY TESTING
+
+Test:
+
+- Rapid navigation.
+- Repeated clicks.
+- Background/foreground.
+- Device restart.
+- Low storage.
+- Permission denial.
+- Network loss.
+- Large uploads.
+- Unsupported files.
+- Unexpected closure.
+
+27.6 AUTOMATED TESTING
+
+Create and execute:
+
+- Unit tests.
+- Room database tests.
+- Repository tests.
+- ViewModel tests.
+- UI tests.
+- Critical workflow tests.
+
+Run Gradle build.
+
+Run lint.
+
+Resolve compilation errors.
+
+Resolve critical warnings where practical.
+
+Run regression testing after bug fixes.
+
+Never claim a test passed unless it was actually executed.
+
+---
+
+28. AUTONOMOUS DEVELOPMENT PHASES
+
+Execute the following phases independently.
+
+Do not wait for user input between phases.
+
+PHASE 1
+
+Analyze the environment and create the complete architecture.
+
+PHASE 2
+
+Create AURELIA branding, design system, themes, localization, navigation, and database.
+
+PHASE 3
+
+Implement Dashboard, Profile, and Settings.
+
+PHASE 4
+
+Implement My Health Care, My Exercise, and My Nutrition.
+
+PHASE 5
+
+Implement My Wallet, My Memory, and My Personal Space.
+
+PHASE 6
+
+Implement My Calendar and My Tasks.
+
+PHASE 7
+
+Implement the centralized reminder engine.
+
+PHASE 8
+
+Implement AURELIA SAFE.
+
+PHASE 9
+
+Implement My Style Studio.
+
+PHASE 10
+
+Implement backup, restore, media handling, and privacy improvements.
+
+PHASE 11
+
+Perform complete testing, debugging, and optimization.
+
+PHASE 12
+
+Run final regression testing and generate the Android build.
+
+These phases are not permission to leave modules unfinished.
+
+Continue until every feasible feature is implemented.
+
+If a service is unavailable, provide a real working fallback.
+
+---
+
+29. FINAL ACCEPTANCE CRITERIA
+
+The application is complete only when:
+
+1. All major screens are implemented.
+2. All navigation works.
+3. All five themes work.
+4. Bangla and English work.
+5. Local data persists.
+6. Data survives restart.
+7. CRUD operations work.
+8. Image, video, document, and audio features work.
+9. Central reminders work within Android restrictions.
+10. Calendar and Tasks work.
+11. Wallet calculations are accurate.
+12. Health and cycle tracking work.
+13. Exercise and nutrition work.
+14. Memories and personal files work.
+15. AURELIA SAFE works within platform restrictions.
+16. Style Studio works with honest try-on or preview functionality.
+17. Backup and restore work.
+18. No critical crashes remain.
+19. Critical tests pass.
+20. No visible buttons are non-functional.
+21. No login or registration exists.
+22. No account is required.
+23. No OTP or verification exists.
+24. No PIN or biometric feature exists.
+25. No app-lock feature exists.
+26. The app launches directly.
+27. Core features work offline.
+28. The project builds successfully.
+
+Do not leave essential TODO placeholders.
+
+Do not deliver static mockups.
+
+Do not hide errors.
+
+Do not claim unimplemented functionality.
+
+---
+
+30. FINAL DELIVERY REQUIREMENTS
+
+Deliver the complete Android application project.
+
+Include:
+
+- Full source code.
+- Complete project structure.
+- Gradle configuration.
+- Database implementation.
+- UI components.
+- Assets and illustrations.
+- Theme system.
+- Localization.
+- Navigation.
+- Reminder implementation.
+- Permission handling.
+- Media management.
+- Backup and restore.
+- Automated tests.
+- README.
+- Installation instructions.
+
+APK GENERATION
+
+Generate a working debug APK if the environment supports Android builds.
+
+Verify the APK exists and is installable.
+
+Do not provide an invented download path.
+
+If release signing is required, document the signing process without inventing credentials.
+
+README CONTENT
+
+Include:
+
+- Application overview.
+- Features.
+- Architecture.
+- Technologies.
+- Local storage.
+- Permissions.
+- Reminder limitations.
+- Build instructions.
+- Testing instructions.
+- Backup and restore.
+- Privacy information.
+- External integration limitations.
+
+FINAL DELIVERY REPORT
+
+Provide:
+
+1. Implemented modules.
+2. Completed functionality.
+3. Tests actually executed.
+4. Build status.
+5. APK location.
+6. Source project location.
+7. Known limitations.
+8. External integrations requiring additional setup.
+
+Clearly distinguish completed, tested, and unavailable features.
+
+---
+
+31. FINAL NON-NEGOTIABLE DEVELOPMENT DIRECTIVE
+
+BUILD THE COMPLETE AURELIA ANDROID APPLICATION.
+
+Do not just describe how to build it.
+
+Do not give me only source-code examples.
+
+Do not create a static UI prototype.
+
+Do not stop after the first screen.
+
+Do not leave the major modules unfinished.
+
+Do not ask me to manually complete technical steps during development when you can perform them yourself.
+
+Make all reasonable development decisions independently.
+
+Implement all feasible requirements.
+
+Test the actual application.
+
+Fix identified bugs.
+
+Run the final build.
+
+Deliver the complete source project and installable APK whenever supported by the environment.
+
+ABSOLUTE RESTRICTIONS
+
+AURELIA MUST HAVE:
+
+- NO LOGIN.
+- NO SIGN UP.
+- NO REGISTRATION.
+- NO ACCOUNT CREATION.
+- NO AUTHENTICATION.
+- NO OTP.
+- NO EMAIL VERIFICATION.
+- NO PHONE VERIFICATION.
+- NO PASSWORD.
+- NO SECURITY PIN.
+- NO BIOMETRIC AUTHENTICATION.
+- NO FINGERPRINT.
+- NO FACE UNLOCK.
+- NO PATTERN LOCK.
+- NO APP LOCK.
+- NO MANDATORY ONBOARDING VERIFICATION.
+
+The application must open directly and operate normally.
+
+Only request Android system permissions when a specific feature genuinely requires them.
+
+The final result must be a complete, premium, beautiful, stable, fully implemented, tested, and installable Android application — not merely a design or prototype.
+
+AUTONOMOUSLY DEVELOP. COMPLETE EVERY MODULE. TEST EVERYTHING. FIX THE BUGS. BUILD THE APK. DELIVER THE PROJECT.

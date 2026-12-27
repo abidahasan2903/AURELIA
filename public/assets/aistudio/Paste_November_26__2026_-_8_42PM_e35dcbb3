@@ -1,0 +1,1114 @@
+AURELIA — MASTER UPDATE PROMPT
+
+Dashboard Redesign, Personalized Profile, Navigation, SOS, Decorative Calendar, Settings & Complete Application Optimization
+
+You are working on the existing AURELIA Android application. Your task is to implement a complete UI/UX and functional update based on the requirements below.
+
+This is an update to the existing application, NOT a new application development request.
+
+Preserve all existing features, modules, functionality, and user data. Do not remove existing features unnecessarily. Improve the application structure, dashboard, navigation, calendar design, profile, settings, notifications, visual identity, performance, and overall stability.
+
+Official App Name: AURELIA
+
+Official Tagline:
+"Your Life, Your Dreams, Your Choices — Your Trusted Companion Through Every Chapter."
+
+The final application must look premium, modern, elegant, feminine, and professionally designed, with a soft-pink visual identity and carefully placed decorative illustrations.
+
+Most importantly, every feature must be genuinely functional. Do not create static mockups, fake buttons, incomplete screens, or decorative-only functionality.
+
+---
+
+1. CRITICAL REQUIREMENT — NO LOGIN OR AUTHENTICATION
+
+AURELIA must work directly without any authentication process.
+
+Strictly do not implement:
+
+- Login.
+- Registration.
+- Sign-up.
+- Account creation.
+- Password.
+- PIN.
+- App lock.
+- Biometric verification.
+- OTP verification.
+- Identity verification.
+- Authentication screens.
+- Any other verification or security gate that prevents direct app access.
+
+When users open the application, they must enter the main dashboard directly.
+
+The Profile section is only for storing optional personal information locally. It must never become an account or authentication system.
+
+Do not display messages such as:
+
+- No Account Required.
+- No Login Needed.
+- No Account.
+- No Authentication Required.
+- Any similar explanatory banners.
+
+Do not display unnecessary account-related messages anywhere in the application.
+
+---
+
+2. MAIN DASHBOARD — COMPLETE REDESIGN
+
+Redesign the main dashboard with a premium, clean, soft-pink feminine interface.
+
+The dashboard must be organized, visually balanced, and easy to navigate.
+
+2.1 Personalized Greeting
+
+At the top of the dashboard, display a personalized greeting.
+
+The greeting must follow this format:
+
+Good Morning, [User Name]
+
+Examples:
+
+- Good Morning, Sarah
+- Good Morning, Emma
+- Good Morning, Ayesha
+
+The name must come directly from the user's locally saved Profile information.
+
+Rules:
+
+- Never display "Good Morning, AURELIA".
+- Never use the app name as the user's personal name.
+- If the user has not provided a name, display only "Good Morning".
+- Update the greeting immediately when the user changes their profile name.
+- Use an appropriate greeting based on the device's local time, such as Good Morning, Good Afternoon, and Good Evening.
+- Maintain the same personalized format throughout the dashboard.
+
+The greeting should be prominent, elegant, and visually attractive.
+
+2.2 App Name and Tagline
+
+Immediately below the greeting, display:
+
+AURELIA
+
+Your Life, Your Dreams, Your Choices — Your Trusted Companion Through Every Chapter.
+
+Important display order:
+
+1. Personalized greeting.
+2. AURELIA.
+3. Official tagline.
+
+The app name must appear as "AURELIA", not as the user's name.
+
+Use beautiful typography, proper spacing, and a clean visual hierarchy.
+
+2.3 Dashboard Header Actions
+
+Provide suitable header icons for:
+
+- Profile.
+- Settings.
+
+The Profile icon must open the Profile screen.
+
+The Settings icon must open the complete Settings screen.
+
+Keep these controls clearly visible without overcrowding the header.
+
+2.4 Remove Unnecessary Dashboard Elements
+
+Remove unnecessary banners, authentication-related messages, and unwanted quick-access blocks currently appearing above the main features.
+
+Do not display:
+
+- No Account messages.
+- No Login messages.
+- Registration-related banners.
+- Authentication-related information.
+- Unnecessary onboarding messages.
+- Duplicate quick-access sections.
+
+The dashboard should focus on the actual features of AURELIA.
+
+---
+
+3. DASHBOARD CONTENT ORDER
+
+Follow this exact dashboard section order:
+
+1. Personalized Greeting.
+2. AURELIA App Name and Official Tagline.
+3. Main Features.
+4. Quick Access.
+5. Upcoming Tasks and Reminders.
+
+Do not change this order.
+
+3.1 Main Features
+
+Display all existing AURELIA main features directly below the app name and tagline.
+
+Preserve every existing feature and its functionality.
+
+Use a balanced grid layout with medium-sized feature cards.
+
+Card Size
+
+- Cards must not be too small.
+- Cards must not be excessively large.
+- Use medium-sized cards.
+- Maintain consistent card dimensions.
+- Use appropriate spacing.
+- Ensure the interface does not feel crowded.
+- Make every feature name fully readable.
+
+Unique Feature Icons
+
+Redesign the feature icons to make them more unique, attractive, and recognizable.
+
+Requirements:
+
+- Use distinct icons for individual features.
+- Avoid repetitive generic icons.
+- Use consistent icon design language.
+- Use elegant vector-style illustrations where appropriate.
+- Match icon colors with the selected theme.
+- Ensure icons remain recognizable at different sizes.
+- Maintain appropriate spacing between icons and labels.
+
+Every feature card must open its corresponding fully functional feature screen.
+
+3.2 Quick Access
+
+Place Quick Access immediately below the Main Features section.
+
+Include useful shortcuts such as:
+
+- Add New Task.
+- Add Calendar Event.
+- Add Expense.
+- Add Reminder.
+- Other relevant actions from existing features.
+
+Requirements:
+
+- Keep this section compact.
+- Use suitable icons.
+- Make every shortcut functional.
+- Open the correct screen or action when tapped.
+- Avoid duplicating the entire feature grid.
+
+3.3 Upcoming Tasks and Reminders
+
+Place Upcoming Tasks and Reminders below Quick Access.
+
+Display:
+
+- Task or reminder title.
+- Date.
+- Time.
+- Priority.
+- Completion status.
+
+Requirements:
+
+- Display items chronologically.
+- Highlight important and overdue tasks.
+- Tapping an item must open its details.
+- Provide a visually attractive empty state.
+- Automatically update the section when data changes.
+
+---
+
+4. BOTTOM NAVIGATION — EXACTLY FOUR ITEMS
+
+Redesign the bottom navigation bar with exactly four destinations in the following order:
+
+<escape>1. Home
+2. Calendar
+3. Tasks
+4. Save</escape>
+
+Do not add Settings as a fifth bottom navigation item.
+
+4.1 Home
+
+Opens the main dashboard.
+
+4.2 Calendar
+
+Opens the complete decorative AURELIA Calendar module.
+
+4.3 Tasks
+
+Opens the complete task management module.
+
+4.4 Save — AURELIA SAFE (SOS)
+
+The Save navigation item must open the existing AURELIA SAFE emergency and SOS system.
+
+Important:
+
+- Save is specifically for AURELIA SAFE.
+- It is not a general saved-items page.
+- Use a suitable shield, safety, or emergency-themed icon.
+- Make the SOS section easily accessible.
+- Preserve all existing emergency safety features.
+
+4.5 Navigation Design
+
+- Use four clearly recognizable icons.
+- Use appropriate labels.
+- Highlight the currently selected destination.
+- Use subtle navigation transitions.
+- Keep the navigation bar fixed at the bottom.
+- Ensure it never overlaps screen content.
+- Maintain proper icon and label alignment.
+- Use theme-compatible colors.
+- Ensure navigation works correctly from all main screens.
+
+---
+
+5. PROFILE — PERSONAL INFORMATION
+
+Create or update a simple, fully functional Profile section.
+
+The Profile section must remain optional and must not require login, registration, or authentication.
+
+5.1 Profile Picture
+
+Allow users to:
+
+- Upload a profile picture from their device gallery.
+- Preview the selected picture.
+- Change the picture.
+- Remove the picture.
+- Save the picture locally.
+
+The picture must remain available after closing and reopening the app.
+
+Use Android's appropriate photo picker or file picker.
+
+5.2 Profile Name
+
+Allow users to:
+
+- Enter their preferred name.
+- Edit their name.
+- Save the name locally.
+
+The saved name must automatically appear in the dashboard greeting.
+
+If the name changes, update the greeting immediately without restarting the application.
+
+5.3 Age and Optional Information
+
+Allow users to provide their age if they wish.
+
+Other useful personal information may be included as optional fields.
+
+Requirements:
+
+- All information must remain optional.
+- Do not force users to complete their profile.
+- Do not block any app feature if profile information is missing.
+- Store all profile information locally.
+
+Keep the Profile screen minimal, elegant, and user-friendly.
+
+---
+
+6. SETTINGS — COMPLETE SETTINGS CENTER
+
+Settings must be accessible through the Settings icon in the dashboard header or through the Profile area.
+
+Do not add Settings to the bottom navigation bar.
+
+Create a properly organized Settings screen with the following sections.
+
+6.1 Notification Settings
+
+Provide complete notification customization.
+
+A. Notifications On/Off
+
+- Allow users to enable or disable app notifications.
+- Save the selected preference.
+- Reflect the actual Android notification permission status.
+- Request system permission only when necessary.
+
+B. Reminders On/Off
+
+- Provide a separate reminder enable/disable control.
+- Allow users to manage reminders independently where technically supported.
+- Apply preference changes to scheduled reminders.
+- Prevent unnecessary duplicate notifications.
+
+C. Vibration On/Off
+
+- Provide a separate vibration toggle.
+- Apply the selected preference to supported reminder notifications.
+- Respect Android notification-channel and device-level restrictions.
+
+D. Custom Notification Audio
+
+Provide an option to upload or select custom audio from device storage.
+
+Requirements:
+
+- Open Android's audio/file picker.
+- Support appropriate audio formats.
+- Allow users to preview the selected audio.
+- Allow users to replace the selected audio.
+- Allow users to remove the custom audio.
+- Save the selected audio reference locally.
+- Use the selected audio for supported reminders and notifications.
+- Use the default notification sound if no custom audio is selected.
+
+E. Reminder Sound Configuration
+
+Allow users to configure reminder sound preferences.
+
+Ensure the selected sound remains saved after app restart.
+
+Do not display non-functional upload buttons.
+
+6.2 Theme Settings
+
+Create a dedicated Theme Settings section.
+
+Include all five existing AURELIA themes:
+
+1. Royal Lavender.
+2. Blurry Magenta.
+3. Mint Blossom.
+4. Soft Cream.
+5. Powder Blue.
+
+Requirements:
+
+- Display a visual preview of each theme.
+- Allow users to select any theme.
+- Apply the selected theme across the entire application.
+- Update backgrounds, cards, buttons, icons, navigation, and text colors.
+- Save the selected theme locally.
+- Restore the selected theme after app restart.
+- Ensure decorative stickers remain visible with every theme.
+
+Preserve existing Light/Dark appearance functionality if implemented.
+
+6.3 Additional Settings
+
+Organize other useful settings into appropriate categories:
+
+- Language Settings.
+- Storage Information.
+- Local Backup and Restore.
+- Data Export.
+- Privacy Information.
+- App Information.
+- Help and Support.
+- Other relevant application preferences.
+
+Do not overcrowd the Settings screen.
+
+Do not introduce any login, app lock, PIN, password, biometric, or authentication settings.
+
+---
+
+7. CALENDAR — SIGNATURE SOFT-PINK DESIGN
+
+The Calendar must have a distinctive, decorative, premium, feminine design.
+
+Do not use a plain default calendar appearance.
+
+The AURELIA Calendar should look like a beautifully designed personal planner or diary.
+
+7.1 Calendar Visual Identity
+
+Use a consistent soft-pink color palette.
+
+Suggested colors:
+
+- Soft Pink.
+- Blush Pink.
+- Rose Pink.
+- Powder Pink.
+- Light Cream.
+- White.
+
+Use:
+
+- Elegant typography.
+- Beautiful calendar cards.
+- Rounded corners.
+- Subtle shadows.
+- Tasteful floral decorations.
+- Small cartoon-style stickers.
+- Carefully positioned decorative illustrations.
+
+Maintain a clean, organized, and readable calendar.
+
+7.2 Calendar Views
+
+Implement all of the following:
+
+- Monthly View.
+- Weekly View.
+- Daily View.
+- Agenda/List View.
+
+Users must be able to switch between these views easily.
+
+Calendar navigation must support:
+
+- Previous month.
+- Next month.
+- Previous week.
+- Next week.
+- Today shortcut.
+- Selecting individual dates.
+
+7.3 Calendar Customization
+
+Make the calendar visually customizable.
+
+Where appropriate, allow users to:
+
+- Choose calendar decoration styles.
+- Select suitable pink-themed calendar appearances.
+- Add decorative stickers to specific dates.
+- Add flower decorations.
+- Select visual event categories.
+- Use different markers for birthdays, tasks, appointments, and personal events.
+
+Decorations must remain optional.
+
+Do not allow decorations to interfere with calendar dates or event information.
+
+7.4 Calendar Event Management
+
+Fully implement:
+
+- Add events.
+- Edit events.
+- Delete events.
+- Event titles.
+- Event descriptions.
+- Event dates.
+- Start and end times.
+- Recurring events.
+- Event reminders.
+- Upcoming event lists.
+- Event categories.
+- Event details.
+
+Connect calendar events with the task and reminder systems where appropriate.
+
+All event information must be stored locally.
+
+---
+
+8. APPLICATION-WIDE CARTOON STICKERS AND FLOWERS
+
+Introduce a consistent decorative illustration system throughout the entire AURELIA application.
+
+The overall design should feel elegant, feminine, dreamy, and visually attractive.
+
+8.1 Sticker Types
+
+Use a tasteful combination of:
+
+- Princess-inspired cartoon stickers.
+- Cinderella-inspired fairytale princess illustrations.
+- Barbie-inspired fashionable girl illustrations.
+- Cute cartoon girls.
+- Fashion-inspired cartoon illustrations.
+- Beautiful flowers.
+- Floral arrangements.
+- Butterflies.
+- Decorative bows.
+- Stars.
+- Hearts.
+- Other suitable feminine decorative elements.
+
+Use original or properly licensed artwork.
+
+Do not use unauthorized copyrighted character assets, official brand logos, or copied proprietary artwork. For recognizable character-inspired aesthetics, create original illustrations with a similar general fairytale or fashion-doll mood.
+
+8.2 Where to Use Stickers
+
+Use stickers and flowers in suitable places throughout the application, including:
+
+- Dashboard.
+- Calendar.
+- Profile.
+- Task screens.
+- My Style Studio.
+- My Health Care.
+- My Exercise.
+- My Nutrition.
+- My Wallet.
+- My Memory.
+- My Personal Space.
+- Reminder screens.
+- Empty states.
+- Other suitable feature screens.
+
+Do not force decorations into every screen.
+
+Use them wherever they improve the interface.
+
+8.3 Sticker Placement — STRICT NO-COLLISION RULES
+
+This is extremely important.
+
+Decorative stickers must never interfere with application functionality.
+
+Strictly follow these rules:
+
+1. Never place stickers over buttons.
+2. Never cover text or feature names.
+3. Never overlap important icons.
+4. Never obstruct input fields.
+5. Never cover calendar dates.
+6. Never hide event information.
+7. Never cover the bottom navigation.
+8. Never interfere with scrolling.
+9. Never obstruct interactive elements.
+10. Never cause layout overflow or UI collisions.
+11. Maintain sufficient spacing around all decorations.
+12. Use stickers selectively.
+13. Keep the main content readable.
+14. Ensure decorative assets do not overlap each other awkwardly.
+
+Prefer placing stickers in:
+
+- Background corners.
+- Empty-state illustrations.
+- Section headers.
+- Suitable card decorations.
+- Non-interactive decorative areas.
+
+Use a proper layout hierarchy so decorative images remain separate from functional controls.
+
+8.4 Sticker Performance
+
+- Use optimized transparent PNG, WebP, or vector assets.
+- Preserve image transparency.
+- Avoid stretched or pixelated illustrations.
+- Use appropriate asset sizes.
+- Cache assets where appropriate.
+- Avoid unnecessary large image loading.
+- Prevent memory problems and slow startup.
+
+---
+
+9. AURELIA SAFE — SOS AND EMERGENCY SYSTEM
+
+The Save tab must directly open AURELIA SAFE.
+
+Preserve and improve the existing emergency safety functionality.
+
+Include:
+
+- SOS emergency action.
+- Emergency contact management.
+- Trusted contacts.
+- Emergency calling shortcuts.
+- Emergency message preparation.
+- Location sharing where supported and permitted.
+- Safe Journey functionality.
+- Emergency information.
+- SOS test mode.
+
+Requirements:
+
+- Keep the main SOS action clearly visible.
+- Make emergency contact management simple.
+- Allow users to add, edit, and remove emergency contacts.
+- Use appropriate Android permissions.
+- Provide a clear cancellation mechanism.
+- Prevent accidental SOS activation.
+- Provide a test mode.
+- Do not send false emergency alerts.
+
+For SMS and calling:
+
+- Use supported Android intents and system interfaces.
+- Do not claim to silently send an SMS if Android requires user confirmation.
+- Allow users to review a prepared emergency message before sending when required.
+- Do not claim that a location has been shared unless the operation is confirmed.
+
+All locally stored emergency information must remain available offline.
+
+---
+
+10. RESPONSIVE TEXT AND BUTTON DESIGN
+
+A critical UI requirement:
+
+No button text, feature name, card title, or navigation label may be cut off, clipped, or awkwardly split.
+
+For example:
+
+Incorrect:
+My Wal
+let
+
+Correct:
+My Wallet
+
+Apply this requirement across the entire application.
+
+Text Rules
+
+- Prevent unwanted word splitting.
+- Avoid text clipping.
+- Avoid overlapping labels.
+- Use suitable font sizes.
+- Allow natural wrapping when necessary.
+- Use flexible card dimensions.
+- Adjust width and height according to content.
+- Do not use ellipsis for important feature names or action labels.
+- Maintain readable text on different screen sizes.
+- Use consistent typography.
+
+Do not solve text overflow by making all text unnecessarily small.
+
+Test all feature cards, buttons, menus, settings, dialogs, and navigation labels.
+
+---
+
+11. COMPLETE FEATURE INTEGRATION
+
+All existing AURELIA features must remain fully functional and connected to the updated application structure.
+
+Ensure proper integration between:
+
+- Dashboard and Profile.
+- Dashboard and Main Features.
+- Quick Access and Feature Screens.
+- Upcoming Tasks and Tasks.
+- Calendar and Tasks.
+- Calendar and Reminders.
+- Settings and Notifications.
+- Settings and Themes.
+- Profile and Dashboard Greeting.
+- Save and AURELIA SAFE.
+
+When data changes in one module, relevant information must update in other modules automatically.
+
+Do not create duplicate or disconnected data sources for the same information.
+
+Preserve existing feature workflows and previously saved user data.
+
+---
+
+12. COMPLETE BACK NAVIGATION
+
+Every feature and sub-screen must have proper navigation.
+
+Requirements:
+
+- Provide an appropriate Back button or navigation mechanism.
+- Support Android system Back navigation.
+- Allow users to return to the previous screen.
+- Support nested screens.
+- Support dialogs and media previews.
+- Preserve the navigation stack correctly.
+- Avoid duplicate screens.
+- Prevent users from getting trapped inside a screen.
+- Preserve unsaved information where appropriate.
+- Ask for confirmation before discarding important unsaved changes.
+
+All four bottom navigation destinations must work correctly.
+
+Settings and Profile must also have reliable navigation.
+
+---
+
+13. LOCAL DATABASE AND STORAGE
+
+All user-created and user-selected information must be stored locally on the device.
+
+This includes:
+
+- Profile information.
+- Profile pictures.
+- Tasks.
+- Calendar events.
+- Reminders.
+- Emergency contacts.
+- Emergency information.
+- Uploaded images.
+- Uploaded videos.
+- Documents.
+- Audio files.
+- Notes.
+- Saved personal content.
+- Theme preferences.
+- Notification preferences.
+- Calendar customizations.
+- All other supported personal data.
+
+Requirements:
+
+- Use a reliable local database, such as Room with SQLite where appropriate.
+- Use suitable Android storage APIs.
+- Preserve data after app closure and device restart.
+- Avoid unnecessary network dependency.
+- Allow offline access to previously saved data.
+- Handle file permissions correctly.
+- Manage media files reliably.
+- Prevent accidental data loss.
+- Avoid duplicate database entries.
+
+Provide local backup and restore functionality where appropriate.
+
+Use Android's Storage Access Framework for user-selected export and restore locations.
+
+Do not silently overwrite existing user data during restore.
+
+---
+
+14. ONLINE AND OFFLINE FUNCTIONALITY
+
+Implement a reliable hybrid online/offline system.
+
+14.1 Offline Features
+
+All features that can operate locally must work without internet access.
+
+Users must be able to:
+
+- Open the application.
+- Access the dashboard.
+- Edit their profile.
+- Manage tasks.
+- Manage calendar events.
+- Use the SOS module and access saved emergency information.
+- View saved content.
+- Access previously stored files and media.
+- Manage reminders.
+- Change themes.
+- Manage notification settings.
+- View previously saved information.
+
+14.2 Online Features
+
+Only features that genuinely require an internet connection should use online services.
+
+For example:
+
+- Online fashion searches.
+- Remote content discovery.
+- Existing online-dependent functionality.
+
+Requirements:
+
+- Check internet connectivity before online requests.
+- Use online functionality when connectivity is available.
+- Display a clear offline message when an online-only action cannot proceed.
+- Never crash when internet access is unavailable.
+- Do not block offline features while waiting for network responses.
+- Preserve previously downloaded or saved content for offline viewing where applicable.
+
+Do not upload personal user data to remote services by default.
+
+---
+
+15. REMINDER AND NOTIFICATION ENGINE
+
+Review and improve the complete reminder system.
+
+Every reminder must use the exact date and time selected by the user.
+
+Requirements:
+
+- Correct date and time scheduling.
+- Accurate notification delivery where Android permits.
+- No duplicate notifications.
+- Update scheduled reminders when edited.
+- Cancel notifications when deleted.
+- Handle completed tasks appropriately.
+- Respect notification permissions.
+- Support notification preferences.
+- Support custom audio where Android allows.
+- Support vibration where Android allows.
+- Recover reminders after device restart where permitted.
+- Handle time-zone changes.
+- Handle daylight-saving changes.
+- Prevent scheduling errors.
+
+Use:
+
+- AlarmManager for exact scheduling where permitted and appropriate.
+- WorkManager for suitable deferrable background work.
+
+Respect Android exact-alarm permissions, notification restrictions, battery optimization, and notification-channel behavior.
+
+Do not falsely guarantee exact notification delivery when the operating system prevents it.
+
+Clearly explain any necessary Android system permission and provide an appropriate route to system settings.
+
+Test actual scheduled notifications rather than relying only on visual previews.
+
+---
+
+16. VISUAL DESIGN AND ACCESSIBILITY
+
+Maintain a consistent premium soft-pink design throughout the app.
+
+Requirements:
+
+- Elegant typography.
+- Consistent color system.
+- Proper contrast.
+- Medium-sized dashboard cards.
+- Balanced spacing.
+- Rounded cards.
+- Subtle shadows.
+- Unique feature icons.
+- Tasteful decorative stickers.
+- Proper screen padding.
+- Responsive layouts.
+- Smooth but lightweight transitions.
+
+Support:
+
+- Different Android screen sizes.
+- Different screen densities.
+- Scalable text where appropriate.
+- Screen readers.
+- Accessible touch targets.
+- Clear interaction states.
+- Loading states.
+- Empty states.
+- Error states.
+
+Ensure that decorations never reduce readability or accessibility.
+
+---
+
+17. PERFORMANCE AND CRASH PREVENTION
+
+The complete application must be stable and reliable.
+
+Inspect the existing project and identify problems before and during implementation.
+
+Test and fix:
+
+- App startup crashes.
+- Dashboard rendering problems.
+- Navigation crashes.
+- Database errors.
+- Profile image loading errors.
+- Media upload problems.
+- Theme switching issues.
+- Notification scheduling failures.
+- Background task failures.
+- File access errors.
+- Lifecycle issues.
+- Memory leaks.
+- UI freezing.
+- Null reference errors.
+- Duplicate reminders.
+- Offline network errors.
+- Data persistence problems.
+- Image loading and rendering issues.
+- Layout overflow.
+- Sticker and UI collision problems.
+
+Use appropriate error handling.
+
+Do not show fake success messages when operations fail.
+
+Avoid unnecessary background processing and excessive memory usage.
+
+---
+
+18. COMPLETE TESTING REQUIREMENTS
+
+After implementing the update, test the entire application.
+
+18.1 Dashboard Tests
+
+- Verify personalized greetings.
+- Verify the saved Profile name appears after the greeting.
+- Verify the app name is AURELIA.
+- Verify the official tagline appears underneath.
+- Verify unwanted account messages are removed.
+- Verify the exact dashboard content order.
+- Verify medium-sized feature cards.
+- Verify unique feature icons.
+- Verify Quick Access placement.
+- Verify Upcoming Tasks placement.
+
+18.2 Navigation Tests
+
+- Home opens the dashboard.
+- Calendar opens the calendar.
+- Tasks opens task management.
+- Save opens AURELIA SAFE.
+- Settings remains accessible through the dashboard/Profile area.
+- Every Back button works.
+- Android system Back navigation works.
+
+18.3 Profile Tests
+
+- Upload a profile picture.
+- Preview a picture.
+- Change a picture.
+- Remove a picture.
+- Set a name.
+- Edit a name.
+- Verify the dashboard greeting updates.
+- Set optional age information.
+- Restart the app and verify persistence.
+
+18.4 Settings Tests
+
+- Enable and disable notifications.
+- Enable and disable reminders.
+- Enable and disable vibration.
+- Upload custom audio.
+- Preview custom audio.
+- Change custom audio.
+- Remove custom audio.
+- Switch all five themes.
+- Restart the app and verify saved settings.
+
+18.5 Calendar Tests
+
+- Monthly view.
+- Weekly view.
+- Daily view.
+- Agenda view.
+- Previous and next navigation.
+- Today shortcut.
+- Add events.
+- Edit events.
+- Delete events.
+- Recurring events.
+- Event reminders.
+- Calendar decorations.
+- Sticker placement.
+- Theme compatibility.
+
+18.6 SOS Tests
+
+- Open AURELIA SAFE from Save.
+- Add and edit emergency contacts.
+- Test emergency calling shortcuts.
+- Test emergency message preparation.
+- Test location functionality where supported.
+- Test cancellation.
+- Test SOS test mode.
+- Verify offline access to stored emergency information.
+
+18.7 UI and Stability Tests
+
+- Check all text labels.
+- Check button text.
+- Check feature card dimensions.
+- Check sticker collisions.
+- Check navigation overlap.
+- Check scrolling.
+- Check responsive layouts.
+- Test different screen sizes.
+- Check app startup.
+- Check database persistence.
+- Check offline operation.
+- Check scheduled notifications.
+- Check application restart behavior.
+
+---
+
+19. BUILD, FIX, AND FINAL DELIVERY
+
+Do not stop after designing the interface.
+
+Complete the actual implementation in the existing project.
+
+Your responsibilities:
+
+1. Inspect the complete existing project.
+2. Understand the existing architecture and features.
+3. Identify any issues that could affect the update.
+4. Implement all requested changes.
+5. Integrate the changes with existing modules.
+6. Preserve existing user data.
+7. Run the complete project build.
+8. Fix all build errors.
+9. Run available automated tests.
+10. Test actual functionality using an emulator or physical Android device where available.
+11. Identify and fix crashes and functional errors.
+12. Optimize application performance.
+13. Generate a working APK if supported by the development environment.
+14. Keep the source code clean and organized.
+
+Do not leave:
+
+- Placeholder screens.
+- Dummy buttons.
+- Broken navigation.
+- Unfinished functionality.
+- Fake data workflows.
+- Unimplemented settings.
+- Decorative-only controls.
+- Unresolved TODO items for requested functionality.
+
+If a feature depends on an Android permission or operating-system restriction, implement the best supported real behavior and clearly document the limitation.
+
+Never claim that a feature or test is complete unless it has actually been implemented or tested.
+
+---
+
+FINAL DEVELOPMENT INSTRUCTION
+
+Implement this entire master update directly in the existing AURELIA application.
+
+Preserve all existing modules and their functionality. Do not unnecessarily redesign unrelated screens or remove previously implemented features.
+
+The final application must have:
+
+- A personalized dashboard greeting.
+- AURELIA name and official tagline.
+- Medium-sized feature cards with unique icons.
+- Quick Access below the feature grid.
+- Upcoming Tasks below Quick Access.
+- Exactly four bottom navigation items: Home, Calendar, Tasks, Save.
+- Save connected directly to AURELIA SAFE (SOS).
+- Settings accessible from the dashboard/Profile area.
+- An optional local Profile with picture, name, and age.
+- A beautiful, customizable soft-pink calendar.
+- Elegant cartoon-style stickers and flowers throughout suitable screens.
+- Strictly collision-free decorative elements.
+- Complete notification and reminder customization.
+- All five existing themes.
+- Reliable local storage.
+- Offline access to locally stored content.
+- Online functionality only where necessary.
+- Accurate reminder scheduling within Android's technical limitations.
+- Complete navigation and Back support.
+- Readable text without clipping.
+- Stable performance and crash prevention.
+
+Priority order:
+
+1. Correct functionality.
+2. Application stability.
+3. Reliable local data storage.
+4. Correct navigation.
+5. Accurate reminders.
+6. Readable and responsive UI.
+7. Consistent visual design.
+8. Decorative illustrations and animations.
+
+Work independently and make sensible technical and design decisions. Do not ask the user additional questions. Complete the implementation, thoroughly test the application, fix discovered problems, and deliver the finished working project and APK where supported.
+
+The final result must feel like a complete, polished, premium, feminine lifestyle companion — AURELIA.

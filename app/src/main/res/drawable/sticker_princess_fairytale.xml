@@ -1,0 +1,70 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- Fairytale sparkles -->
+    <path
+        android:fillColor="#FFEAC16C"
+        android:pathData="M18,16 L20,21 L25,23 L20,25 L18,30 L16,25 L11,23 L16,21 Z" />
+    <path
+        android:fillColor="#FFFF8EC4"
+        android:pathData="M78,22 L79.5,25.5 L83,27 L79.5,28.5 L78,32 L76.5,28.5 L73,27 L76.5,25.5 Z" />
+    <!-- Tiara crown -->
+    <path
+        android:fillColor="#FFEAC16C"
+        android:pathData="M37,22 L41,14 L48,19 L55,14 L59,22 Z" />
+    <path
+        android:fillColor="#FF9EC9F7"
+        android:pathData="M48,16.5 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <!-- Flowing hair -->
+    <path
+        android:fillColor="#FFF5D47A"
+        android:pathData="M36,30 C35,21 61,21 60,30 C62,36 60,42 56,43 L40,43 C36,42 34,36 36,30 Z" />
+    <!-- Face -->
+    <path
+        android:fillColor="#FFFFE5D9"
+        android:pathData="M48,33 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <!-- Rosy cheeks & smile -->
+    <path
+        android:fillColor="#FFFF9BB8"
+        android:pathData="M43,35 m-1.8,0 a1.8,1.2 0 1,0 3.6,0 a1.8,1.2 0 1,0 -3.6,0" />
+    <path
+        android:fillColor="#FFFF9BB8"
+        android:pathData="M53,35 m-1.8,0 a1.8,1.2 0 1,0 3.6,0 a1.8,1.2 0 1,0 -3.6,0" />
+    <path
+        android:fillColor="#FF523442"
+        android:pathData="M44.5,32.5 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+    <path
+        android:fillColor="#FF523442"
+        android:pathData="M51.5,32.5 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+    <path
+        android:strokeColor="#FFD95E8A"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M45.5,37.5 Q48,39.5 50.5,37.5" />
+    <!-- Bodice -->
+    <path
+        android:fillColor="#FF7BB8F2"
+        android:pathData="M41,42 L55,42 L53,55 L43,55 Z" />
+    <!-- Fairytale Ballgown Skirt -->
+    <path
+        android:fillColor="#FF9ED0FF"
+        android:pathData="M43,54 L53,54 C67,62 75,78 73,86 C59,89 37,89 23,86 C21,78 29,62 43,54 Z" />
+    <path
+        android:fillColor="#FFCFE9FF"
+        android:pathData="M48,54 C53,66 56,77 56,87 C51,88 45,88 40,87 C40,77 43,66 48,54 Z" />
+    <!-- Gown waist bow -->
+    <path
+        android:fillColor="#FFF8A6CC"
+        android:pathData="M42,54 Q48,57 54,54 L52,58 L44,58 Z" />
+    <!-- Star wand -->
+    <path
+        android:strokeColor="#FFEAC16C"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M61,51 L72,41" />
+    <path
+        android:fillColor="#FFFFD466"
+        android:pathData="M73,35 L74.8,39 L79,39.5 L75.8,42.2 L76.6,46.5 L73,44.2 L69.4,46.5 L70.2,42.2 L67,39.5 L71.2,39 Z" />
+</vector>

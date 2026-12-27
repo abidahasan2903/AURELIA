@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Leaves -->
+    <path
+        android:fillColor="#FF8AD1A8"
+        android:pathData="M18,52 C12,42 18,32 28,36 C28,45 24,52 18,52 Z" />
+    <path
+        android:fillColor="#FF72BD94"
+        android:pathData="M62,52 C68,42 62,32 52,36 C52,45 56,52 62,52 Z" />
+    <path
+        android:fillColor="#FF9CE0B9"
+        android:pathData="M40,66 C34,58 34,48 40,44 C46,48 46,58 40,66 Z" />
+    <!-- Left blossom -->
+    <path
+        android:fillColor="#FFD4B2FA"
+        android:pathData="M24,33 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 M18,40 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 M30,41 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <path
+        android:fillColor="#FFFFDF85"
+        android:pathData="M24,38 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <!-- Right blossom -->
+    <path
+        android:fillColor="#FFFFBDD9"
+        android:pathData="M56,33 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 M50,41 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0 M62,40 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <path
+        android:fillColor="#FFFFDF85"
+        android:pathData="M56,38 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <!-- Center Rose -->
+    <path
+        android:fillColor="#FFFF8CC0"
+        android:pathData="M40,26 m-11,0 a11,11 0 1,0 22,0 a11,11 0 1,0 -22,0" />
+    <path
+        android:fillColor="#FFFF5FA5"
+        android:pathData="M40,26 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
+    <path
+        android:fillColor="#FFFFB3D6"
+        android:pathData="M40,26 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+</vector>

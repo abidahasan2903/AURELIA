@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- Sparkles & Heart -->
+    <path
+        android:fillColor="#FFFF94C6"
+        android:pathData="M16,24 L17.5,27.5 L21,29 L17.5,30.5 L16,34 L14.5,30.5 L11,29 L14.5,27.5 Z" />
+    <path
+        android:fillColor="#FFEAC16C"
+        android:pathData="M56,20 L57.5,23.5 L61,25 L57.5,26.5 L56,30 L54.5,26.5 L51,25 L54.5,23.5 Z" />
+    <!-- Princess Tiara -->
+    <path
+        android:fillColor="#FFEAC16C"
+        android:pathData="M17,46 L23,28 L31,37 L36,21 L41,37 L49,28 L55,46 Z" />
+    <path
+        android:fillColor="#FFD49B38"
+        android:pathData="M17,46 L55,46 L55,51 L17,51 Z" />
+    <!-- Jewels -->
+    <path
+        android:fillColor="#FFFF6FAE"
+        android:pathData="M36,39 C34,36 30,38 32,41 L36,44.5 L40,41 C42,38 38,36 36,39 Z" />
+    <path
+        android:fillColor="#FF9ED0FF"
+        android:pathData="M24,42 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+    <path
+        android:fillColor="#FF9ED0FF"
+        android:pathData="M48,42 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+</vector>

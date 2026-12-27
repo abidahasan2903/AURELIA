@@ -1,0 +1,873 @@
+AURELIA — COMPLETE MASTER UPDATE PROMPT
+
+Advanced Visual Outfit Generator, Mood-Based Travel Suggestions, Navigation Improvements, and Complete Application Stability
+
+You are working on the existing AURELIA Android application.
+
+Your task is to upgrade the existing application by implementing all the requirements in this document while preserving its existing features, design identity, architecture, and working functionality.
+
+This is an enhancement of an existing application, NOT a request to create a completely new application.
+
+IMPORTANT DEVELOPMENT PRINCIPLE:
+
+Build the actual functional systems, internal engines, assets, workflows, and integrations required to make every requested feature work.
+
+Do not merely create attractive screens or UI mockups.
+
+The final application must be fully functional, stable, responsive, and ready for real-world use.
+
+---
+
+PART 1 — MY STYLE STUDIO: COMPLETE VISUAL OUTFIT GENERATOR
+
+Upgrade My Style Studio into a complete interactive outfit creation and customization experience.
+
+The Outfit Generator must allow users to select clothing items, customize their colors individually, see the complete outfit visually, and save their creations.
+
+The entire process must be simple and visual.
+
+Users must never need to understand or configure the internal technical systems used to generate, render, or recolor clothing.
+
+1.1 User-Facing Outfit Creation Workflow
+
+Implement the following workflow:
+
+My Style Studio → Outfit Generator → Select Clothing → Customize Colors → Complete Outfit Preview → Save Outfit
+
+The user should be able to complete the entire process through a clean, intuitive interface.
+
+Do not expose technical configuration screens, SVG settings, vector asset controls, rendering controls, development options, or internal asset management tools.
+
+All technical operations must happen automatically in the background.
+
+1.2 Clothing Categories
+
+Provide a comprehensive clothing catalog containing:
+
+- Shirts
+- Blouses
+- T-Shirts
+- Tops
+- Pants
+- Trousers
+- Jeans
+- Skirts
+- Dresses
+- Three-Piece Outfits
+- Jackets
+- Cardigans
+- Sweaters
+- Traditional Clothing
+- Other suitable clothing categories
+- Shoes and Footwear
+
+Provide multiple distinct designs and silhouettes in every major category.
+
+The catalog should offer at least 20–30 different designs per major category wherever practical.
+
+Do not show the same generic garment shape with different names or colors.
+
+Each design should have a genuinely different visual appearance.
+
+1.3 Complete Garment Shape Visualization
+
+This is one of the most important requirements.
+
+Whenever a user selects a garment, display its complete visual shape.
+
+Examples:
+
+- Selecting a shirt must display a complete shirt.
+- Selecting pants must display complete trousers or jeans.
+- Selecting shoes must display complete footwear.
+- Selecting a dress must display the complete dress.
+- Selecting a skirt must display the complete skirt.
+
+Never display only color circles, colored rectangles, abstract shapes, or small category icons as a replacement for the actual clothing illustration.
+
+Every garment must be recognizable as a real clothing item.
+
+Preserve its proportions, shape, outlines, design details, and overall appearance.
+
+1.4 Individual Garment Color Customization
+
+Every selected garment must have its own independent color customization option.
+
+Example workflow:
+
+1. The user selects a shirt.
+2. The complete shirt illustration appears.
+3. The user taps the shirt or its Color option.
+4. A color selection panel opens.
+5. The user selects any available color.
+6. The actual shirt illustration immediately changes to the selected color.
+
+Repeat this exact behavior independently for:
+
+- Shirts
+- Tops
+- Blouses
+- Pants
+- Jeans
+- Skirts
+- Dresses
+- Jackets
+- Cardigans
+- Other clothing items
+- Shoes
+
+Changing the shirt color must not affect the pants or shoes.
+
+Changing the pants color must not affect the shirt.
+
+Changing the shoe color must not affect other garments.
+
+Every garment must maintain its own independent customization state.
+
+1.5 Advanced Color Selection System
+
+Provide a rich and attractive color selection interface.
+
+Include:
+
+- Multiple standard colors.
+- Light shades.
+- Dark shades.
+- Pastel colors.
+- Neutral colors.
+- Warm and cool colors.
+- Multiple shades of the same color.
+- Recently used colors.
+- Custom color selection.
+- Hex color input where appropriate.
+- Reset to original color option.
+
+Users should be able to select a color directly from the color palette.
+
+When a color is selected, immediately apply it to the complete corresponding garment.
+
+The color palette must not be the only visual representation of the clothing item.
+
+The actual garment illustration must remain visible during customization.
+
+1.6 Automatic Internal Clothing Asset Generation and Rendering Engine
+
+CRITICAL: The entire clothing asset creation and rendering system must be developed and managed internally by the application. Users must not be asked to create, upload, select, configure, or manage vector assets or technical clothing templates.
+
+The development system must independently implement everything necessary to support the requested user-facing experience.
+
+Determine the most suitable internal architecture and implement it automatically.
+
+The internal implementation may use:
+
+- SVG vector assets.
+- Native Android VectorDrawable.
+- Layer-based garment illustrations.
+- Custom drawing and rendering components.
+- Reusable clothing templates.
+- Programmatically generated garment variations.
+- Local asset libraries.
+- Android-compatible graphics libraries.
+
+Choose the best technically appropriate combination without requiring user intervention.
+
+A. Automatic Clothing Asset Creation
+
+Create the required garment illustration library as part of the application development process.
+
+Generate or implement complete, recognizable garment assets for all supported clothing categories.
+
+Each garment must have its own proper silhouette, design, and visual details.
+
+Do not expect the user to supply these assets.
+
+Do not make the user choose between SVG, PNG, VectorDrawable, or any other technical format.
+
+These are internal implementation decisions.
+
+B. Layer-Based Clothing Rendering
+
+Where appropriate, construct garments using multiple independent visual layers.
+
+For example, a shirt may internally contain:
+
+- Main fabric.
+- Collar.
+- Sleeves.
+- Cuffs.
+- Buttons.
+- Stitching.
+- Pockets.
+- Decorative patterns.
+- Shadows and highlights.
+
+The rendering system must understand which areas represent fabric and which represent permanent design details.
+
+When the user changes the shirt color, recolor the appropriate fabric regions while preserving buttons, outlines, stitching, shadows, and other visual details.
+
+Apply equivalent rendering logic to other clothing categories.
+
+C. Automatic Color Mapping
+
+Implement an internal color mapping system.
+
+Each garment must support independent color properties.
+
+The system must automatically identify and update the appropriate garment regions.
+
+Do not apply a single opaque color overlay that destroys the original garment's details.
+
+Preserve the original garment's appearance as much as possible while changing its fabric color.
+
+D. Automatic Design and Asset Variations
+
+Develop sufficient internal garment variations to support a useful clothing catalog.
+
+Different designs must have genuinely different:
+
+- Silhouettes.
+- Sleeves.
+- Collars.
+- Necklines.
+- Lengths.
+- Pockets.
+- Patterns.
+- Cuts.
+- Decorative details.
+
+Color variations alone do not count as different clothing designs.
+
+E. No Technical Choices for Users
+
+The user must only see the following:
+
+- Clothing categories.
+- Clothing design options.
+- Complete garment illustrations.
+- Color selection.
+- Live outfit preview.
+- Save and edit options.
+
+Never expose:
+
+- SVG selection.
+- Vector configuration.
+- Asset file management.
+- Rendering settings.
+- Color mapping configuration.
+- Internal generation settings.
+- Development controls.
+
+The application must handle all these operations automatically.
+
+The user-facing experience is the priority. Internal technical complexity must remain invisible.
+
+1.7 Complete Outfit Composition
+
+After selecting clothing items, display the entire outfit in a clear top-to-bottom composition.
+
+The visual arrangement must follow this structure:
+
+1. Upper Part: Shirt, blouse, top, T-shirt, or another upper garment.
+2. Middle Part: Optional middle-layer clothing such as a vest, cardigan, jacket, or another selected layer.
+3. Lower Part: Pants, jeans, trousers, or skirt.
+4. Shoes: Complete footwear illustration.
+
+Display the selected items one after another in the outfit composition.
+
+Each item must remain individually recognizable.
+
+The arrangement must be visually balanced, properly aligned, and proportionate.
+
+1.8 Full Outfit Preview
+
+Provide a dedicated Outfit Preview screen.
+
+The preview must show all selected garments together as a complete outfit.
+
+Use a suitable fashion presentation layout, such as:
+
+- A complete mannequin-based outfit composition.
+- A properly aligned full-body fashion illustration.
+- An attractive fashion mood-board layout.
+
+Choose the implementation that provides the best visual result.
+
+The preview must not look like disconnected product thumbnails.
+
+The outfit should visually appear coordinated and complete.
+
+Allow the user to tap individual garments in the preview to customize them.
+
+1.9 Individual Garment Editing
+
+Provide individual editing controls for every selected clothing item.
+
+For example:
+
+- Top — Change design / Change color.
+- Middle Layer — Change design / Change color.
+- Bottom — Change design / Change color.
+- Shoes — Change design / Change color.
+
+When the user changes one item, preserve all other selections.
+
+Do not reset the complete outfit unnecessarily.
+
+1.10 Outfit Management
+
+Allow users to:
+
+- Save outfits.
+- Add outfit names.
+- Add optional descriptions.
+- Edit saved outfits.
+- Change individual garments.
+- Change garment colors.
+- Replace individual items.
+- Duplicate outfits.
+- Delete outfits.
+- Browse saved outfits.
+- Reopen previously saved outfits.
+
+Save the complete customization state, not just a screenshot.
+
+When reopening an outfit, reconstruct its exact garment designs and selected colors.
+
+Store outfit data and required assets locally so saved outfits remain accessible offline.
+
+1.11 Wardrobe Integration
+
+Preserve the existing My Wardrobe functionality.
+
+Allow users to upload personal clothing photographs from the Android Photo Picker or gallery.
+
+Users must be able to:
+
+- Add clothing photographs.
+- Categorize clothing.
+- View their uploaded clothing.
+- Edit clothing information.
+- Delete clothing.
+- Search their wardrobe.
+- Use eligible wardrobe items in outfit creation.
+
+Keep user-uploaded wardrobe items separate from the built-in clothing catalog.
+
+Do not automatically recolor ordinary uploaded photographs unless a genuine image-editing implementation supports it.
+
+Clearly distinguish built-in vector garments from personal wardrobe photographs.
+
+---
+
+PART 2 — NEW FEATURE: TRAVEL SUGGESTIONS
+
+Add a new main feature named Travel Suggestions.
+
+Its purpose is to recommend suitable travel destinations based on the user's mood and destination preference.
+
+The feature must be interactive, useful, and genuinely functional.
+
+2.1 Mood Selection
+
+When users open Travel Suggestions, display:
+
+"How are you feeling today?"
+
+Provide attractive mood-selection cards with illustrations or icons.
+
+Include:
+
+- Relaxed.
+- Adventurous.
+- Romantic.
+- Happy.
+- Sad / Need a Refresh.
+- Nature Lover.
+- Beach Lover.
+- Spiritual.
+- Cultural Explorer.
+- Luxury.
+- Solo Explorer.
+- Family Time.
+
+Users must be able to select their current mood.
+
+The visual design should be attractive, welcoming, and consistent with AURELIA.
+
+2.2 Destination Preference
+
+After mood selection, display:
+
+"Where would you like to travel?"
+
+Provide two clearly distinguishable options:
+
+1. Within Bangladesh.
+2. Outside Bangladesh.
+
+The user must be able to select either option.
+
+The application must use this selection when preparing destination recommendations.
+
+2.3 Bangladesh Destination Recommendations
+
+For the Within Bangladesh option, consider destinations such as:
+
+- Cox's Bazar.
+- Sajek Valley.
+- Sylhet.
+- Sreemangal.
+- Bandarban.
+- Rangamati.
+- Kuakata.
+- Saint Martin's Island.
+- Sundarbans.
+- Historical and cultural destinations.
+
+These are examples, not a restricted list.
+
+Recommend destinations that match the selected mood.
+
+2.4 International Destination Recommendations
+
+For the Outside Bangladesh option, recommend suitable international destinations.
+
+Examples include:
+
+- Bali, Indonesia.
+- Maldives.
+- Switzerland.
+- Japan.
+- Thailand.
+- Malaysia.
+- Turkey.
+- Nepal.
+- Dubai, UAE.
+- Italy.
+- France.
+- Other suitable destinations.
+
+Recommendations must be relevant to the selected mood and destination preference.
+
+2.5 Destination Information Cards
+
+Each destination recommendation should provide, where reliable information is available:
+
+- Destination name.
+- Country.
+- Destination photograph.
+- Why it matches the selected mood.
+- Main attractions.
+- Recommended activities.
+- Best time to visit.
+- Estimated budget.
+- Suggested travel duration.
+- Useful travel tips.
+
+Clearly identify estimated prices and budgets.
+
+Do not invent current travel prices, opening hours, availability, restrictions, or other time-sensitive information.
+
+2.6 Explore Destination
+
+Every destination card must contain a functional Explore Destination action.
+
+When selected:
+
+- Open the destination in Google Maps when available.
+- Allow users to view its location.
+- Provide an option to search for destination information.
+- Allow users to open Google Search or Chrome/browser results.
+- Provide access to relevant travel guides and attractions.
+
+Use appropriate Android intents and supported URLs.
+
+If Google Maps is not installed or unavailable, use a browser-based fallback.
+
+Do not create non-functional Explore buttons.
+
+2.7 Online and Offline Behavior
+
+Travel Suggestions may use internet access for:
+
+- Live destination information.
+- Updated travel information.
+- Google Maps.
+- Destination searches.
+- Current travel-related information.
+
+When offline:
+
+- Show locally stored destination information.
+- Display available saved recommendations.
+- Clearly indicate that live information cannot currently be retrieved.
+- Never crash because of missing internet access.
+
+No account creation or login should be required.
+
+---
+
+PART 3 — REMOVE THE STANDALONE REMINDER FEATURE
+
+Remove the separate Reminder feature/card from the main dashboard and main feature navigation.
+
+There must not be an independent Reminder module among the main application features.
+
+However, do not remove the existing reminder engine or reminder functionality.
+
+Instead, maintain reminders inside relevant features, including:
+
+- Calendar.
+- Tasks.
+- My Health Care.
+- My Exercise.
+- My Nutrition.
+- Other applicable modules.
+
+Keep centralized reminder preferences and management inside Settings.
+
+Settings must provide:
+
+- Reminder notifications on/off.
+- Vibration on/off.
+- Custom notification sound selection.
+- Notification preferences.
+- Relevant reminder configuration options.
+
+The underlying reminder scheduling engine must continue to function.
+
+Preserve existing reminder records and schedules during this update.
+
+Do not delete existing reminder data merely because the standalone Reminder screen is removed.
+
+---
+
+PART 4 — COMPLETE BACK NAVIGATION SYSTEM
+
+Implement consistent and reliable back navigation throughout the entire application.
+
+This applies to every feature, sub-feature, nested screen, selection screen, editor, preview, and dialog.
+
+Example:
+
+Home → My Style Studio → Outfit Generator → Select Shirt → Shirt Color Picker → Outfit Preview → Save Outfit
+
+The user must always be able to return to the correct previous screen.
+
+Requirements:
+
+- Provide a visible screen-level back button on every appropriate nested screen.
+- Support Android system back navigation.
+- Preserve the previous screen's state whenever appropriate.
+- Preserve selected clothing and colors when navigating backward.
+- Preserve form data and user progress where appropriate.
+- Close open dialogs, dropdowns, popups, and bottom sheets before leaving their parent screen.
+- Prevent duplicate screens and broken navigation stacks.
+- Prevent unexpected app exits during normal navigation.
+- Ensure deep navigation works correctly.
+- Maintain consistent navigation behavior throughout all modules.
+
+Do not add unnecessary back buttons inside every small component.
+
+Use one consistent navigation pattern across the application.
+
+---
+
+PART 5 — COMPLETE APPLICATION STABILITY AUDIT
+
+Perform a complete technical audit of the entire existing AURELIA application.
+
+Do not limit testing to the newly developed features.
+
+Inspect every existing module, every screen, every important user workflow, and every nested navigation path.
+
+5.1 Identify and Fix Technical Problems
+
+Inspect and resolve:
+
+- Runtime exceptions.
+- Application crashes.
+- Null pointer errors.
+- Database failures.
+- Data corruption.
+- Incorrect database relationships.
+- Navigation-stack errors.
+- Broken screen transitions.
+- UI rendering problems.
+- Clothing rendering errors.
+- Color customization errors.
+- Incorrect garment proportions.
+- Image loading failures.
+- Memory leaks.
+- Large-image memory problems.
+- Photo Picker integration errors.
+- Gallery permission problems.
+- File access problems.
+- Media storage errors.
+- Notification failures.
+- Reminder scheduling failures.
+- Background task failures.
+- Location permission problems.
+- Google Maps integration errors.
+- Network connectivity problems.
+- Offline-mode failures.
+- Dependency conflicts.
+- Build errors.
+- Android version compatibility issues.
+- Activity and Fragment lifecycle problems.
+- Application restart and state restoration issues.
+
+Fix actual problems rather than hiding errors.
+
+5.2 Complete Feature Testing
+
+Test all important application workflows.
+
+My Style Studio
+
+- Open every clothing category.
+- Browse different garment designs.
+- Select a shirt.
+- Select pants.
+- Select shoes.
+- Select optional middle layers.
+- Open individual color pickers.
+- Change each garment's color independently.
+- Verify that garment details remain intact.
+- Verify that unrelated garments do not change color.
+- Preview complete outfits.
+- Edit individual garments.
+- Save outfits.
+- Reopen saved outfits.
+- Duplicate and delete outfits.
+- Upload and manage personal wardrobe items.
+- Verify offline access.
+
+Travel Suggestions
+
+- Open Travel Suggestions.
+- Select every available mood.
+- Select Within Bangladesh.
+- Select Outside Bangladesh.
+- Verify relevant recommendations.
+- Open destination information.
+- Open Google Maps or browser search.
+- Test unavailable internet connections.
+- Verify offline fallback behavior.
+
+Reminders and Notifications
+
+- Create reminders within applicable modules.
+- Edit reminders.
+- Cancel reminders.
+- Enable and disable notifications.
+- Change notification sound.
+- Change vibration preferences.
+- Verify notification behavior where Android permissions allow.
+
+Navigation
+
+- Enter every major feature.
+- Enter deeply nested screens.
+- Navigate backward repeatedly.
+- Use Android system back.
+- Return to previously selected items.
+- Verify that the app does not unexpectedly exit.
+- Verify that data is not lost during navigation.
+
+Existing Application Features
+
+Test all previously implemented modules and their important workflows.
+
+Do not break existing working functionality while adding the new features.
+
+5.3 Android Permission Handling
+
+Handle permissions properly.
+
+If users deny or revoke permissions:
+
+- Do not crash.
+- Explain why the permission is needed.
+- Provide a suitable fallback where possible.
+- Allow users to continue using unrelated features.
+
+Do not repeatedly force permission requests.
+
+5.4 Performance and Reliability
+
+Ensure:
+
+- Smooth navigation.
+- Responsive interfaces.
+- Efficient image rendering.
+- Efficient vector rendering.
+- Reliable local database operations.
+- Proper application lifecycle handling.
+- Reliable data persistence.
+- Safe background processing.
+- Graceful network error handling.
+- Proper memory management.
+- No unnecessary asset regeneration.
+- No duplicate reminder scheduling.
+
+Use appropriate Android technologies such as Room, WorkManager, AlarmManager, and other suitable APIs where applicable.
+
+Respect Android exact-alarm, notification, battery, and background-execution restrictions.
+
+Do not promise guaranteed notification delivery when the operating system or user settings prevent it.
+
+5.5 Automated and Manual Testing
+
+Use automated tests where practical.
+
+Perform manual testing on an Android emulator or physical Android device.
+
+Test important user journeys from beginning to end.
+
+Whenever a bug is found:
+
+1. Identify the actual cause.
+2. Fix the underlying issue.
+3. Rebuild the application.
+4. Repeat the affected tests.
+5. Verify that the fix does not break other modules.
+
+Do not mark a feature as tested merely because its screen opens.
+
+Test actual interactions and saved results.
+
+---
+
+PART 6 — PRESERVE EXISTING AURELIA DESIGN AND APP IDENTITY
+
+Maintain the existing AURELIA visual identity.
+
+The application should remain:
+
+- Premium.
+- Elegant.
+- Soft and feminine.
+- Modern.
+- Easy to navigate.
+- Visually consistent.
+- Responsive on different Android screen sizes.
+
+Preserve the existing approved theme system, including:
+
+- Royal Lavender.
+- Blurry Magenta.
+- Mint Blossom.
+- Soft Cream.
+- Powder Blue.
+
+Maintain existing light and dark theme support where implemented.
+
+Use tasteful floral illustrations, decorative elements, and original fashion-themed artwork where appropriate.
+
+Decorations must never overlap:
+
+- Text.
+- Buttons.
+- Forms.
+- Dates.
+- Garment illustrations.
+- Color controls.
+- Navigation elements.
+
+Avoid excessive blank space, inconsistent margins, oversized cards, and tiny interactive elements.
+
+Keep all screens visually balanced and easy to use.
+
+---
+
+PART 7 — DATA STORAGE AND OFFLINE FUNCTIONALITY
+
+Preserve AURELIA's existing local-first architecture.
+
+All personal user data must remain stored locally on the device by default.
+
+This includes:
+
+- Saved outfits.
+- Garment customization settings.
+- Wardrobe photographs.
+- Personal records.
+- Feature data.
+- Saved travel information where applicable.
+- Other existing personal application data.
+
+The Outfit Generator must work offline because its essential garment assets and rendering logic must be included in the application.
+
+Do not require internet access merely to change garment colors or preview saved outfits.
+
+Travel Suggestions may require internet access for live search and updated information, but it must provide a useful offline fallback.
+
+Do not introduce mandatory account creation, login, registration, password setup, or authentication.
+
+Preserve existing local data during application updates.
+
+---
+
+PART 8 — FINAL IMPLEMENTATION AND DELIVERY REQUIREMENTS
+
+Before declaring the update complete:
+
+1. Inspect the existing source code and application architecture.
+2. Identify existing problems.
+3. Implement the requested changes.
+4. Create the required internal clothing asset library.
+5. Implement the actual garment rendering and recoloring engine.
+6. Implement the complete Outfit Generator workflow.
+7. Implement mood-based Travel Suggestions.
+8. Remove the standalone Reminder feature while preserving reminder functionality inside Settings and relevant modules.
+9. Implement complete back navigation.
+10. Test every major feature.
+11. Test nested navigation.
+12. Test offline behavior.
+13. Test data persistence.
+14. Fix discovered crashes and functional errors.
+15. Rebuild and verify the complete application.
+
+If the development environment supports it, provide:
+
+- Updated Android project source code.
+- A successfully built APK.
+- A clear summary of implemented changes.
+- A list of tests actually performed.
+- Any remaining limitations that could not be resolved.
+
+Do not claim that an APK was built, a test passed, or a feature works unless that result has actually been verified.
+
+Do not leave unfinished placeholders, fake buttons, dummy data presented as real functionality, or incomplete screens.
+
+---
+
+FINAL NON-NEGOTIABLE INSTRUCTIONS
+
+1. Preserve all existing working AURELIA features.
+2. Remove only the standalone Reminder feature as explicitly requested.
+3. Keep reminder management inside Settings and reminders integrated into relevant features.
+4. Outfit Generator must display complete clothing illustrations.
+5. Every selected garment must support independent color customization.
+6. The actual garment must change color, not just its color selection button.
+7. Outfit Preview must show all selected garments together in a complete visual composition.
+8. The internal clothing asset generation, vector implementation, color mapping, and rendering system must be created automatically as part of application development.
+9. Never ask the end user to select, create, upload, or configure vector assets or technical rendering systems.
+10. Hide all internal implementation complexity from the user.
+11. Travel Suggestions must recommend destinations according to mood and country preference.
+12. Every appropriate nested screen must have reliable back navigation.
+13. Preserve personal data locally by default.
+14. Keep essential Outfit Generator functionality available offline.
+15. Do not introduce mandatory login or authentication.
+16. Do not create UI-only demonstrations or pretend that unimplemented features are functional.
+17. Test the complete application and fix all reproducible critical and major issues.
+
+YOUR MAIN OBJECTIVE:
+
+Deliver a fully functional, stable, and polished AURELIA Android application in which the user can simply select clothing, change its actual color, visually compose complete outfits, save their creations, discover travel destinations according to their mood, and navigate throughout the entire application without encountering broken screens or crashes.
+
+All complex technical systems must work internally and remain invisible to the end user.
+
+Focus on the actual user experience and real functionality, not merely the appearance of the application.

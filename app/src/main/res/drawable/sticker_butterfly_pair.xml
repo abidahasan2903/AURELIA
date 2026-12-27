@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- Large Pink Butterfly -->
+    <path
+        android:fillColor="#FFFF8CC2"
+        android:pathData="M34,32 C22,16 8,22 14,34 C17,38 25,38 34,36 Z" />
+    <path
+        android:fillColor="#FFFFB8DA"
+        android:pathData="M34,36 C24,37 16,46 23,52 C29,55 34,46 34,36 Z" />
+    <path
+        android:fillColor="#FFFF8CC2"
+        android:pathData="M38,32 C50,16 64,22 58,34 C55,38 47,38 38,36 Z" />
+    <path
+        android:fillColor="#FFFFB8DA"
+        android:pathData="M38,36 C48,37 56,46 49,52 C43,55 38,46 38,36 Z" />
+    <path
+        android:fillColor="#FF7B4BB7"
+        android:pathData="M36,27 C34.8,27 34.8,44 36,44 C37.2,44 37.2,27 36,27 Z" />
+    <!-- Mini Sparkles -->
+    <path
+        android:fillColor="#FFEAC16C"
+        android:pathData="M18,16 L19.5,19 L22.5,20.5 L19.5,22 L18,25 L16.5,22 L13.5,20.5 L16.5,19 Z" />
+    <path
+        android:fillColor="#FFD4A8FF"
+        android:pathData="M56,48 L57.2,50.5 L59.8,51.8 L57.2,53 L56,55.5 L54.8,53 L52.2,51.8 L54.8,50.5 Z" />
+</vector>

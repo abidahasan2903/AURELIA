@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <!-- Bow loops -->
+    <path
+        android:fillColor="#FFFF84BE"
+        android:pathData="M35,34 C22,16 8,24 13,38 C16,45 27,42 35,37 Z" />
+    <path
+        android:fillColor="#FFFF84BE"
+        android:pathData="M37,34 C50,16 64,24 59,38 C56,45 45,42 37,37 Z" />
+    <!-- Inner loop highlights -->
+    <path
+        android:fillColor="#FFFFC4E1"
+        android:pathData="M31,34 C23,25 16,29 18,36 C20,39 26,38 31,35 Z" />
+    <path
+        android:fillColor="#FFFFC4E1"
+        android:pathData="M41,34 C49,25 56,29 54,36 C52,39 46,38 41,35 Z" />
+    <!-- Ribbon tails -->
+    <path
+        android:fillColor="#FFF266A8"
+        android:pathData="M33,38 L22,56 L28,53 L31,58 L36,41 Z" />
+    <path
+        android:fillColor="#FFF266A8"
+        android:pathData="M39,38 L50,56 L44,53 L41,58 L36,41 Z" />
+    <!-- Center knot -->
+    <path
+        android:fillColor="#FFFF549E"
+        android:pathData="M36,36 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+</vector>

@@ -1,0 +1,1992 @@
+AURELIA — Complete Master Update, Feature Refinement, UI/UX Improvements, Functional Implementation & Stability Fix
+
+Project Overview
+
+You are working on the existing Android application AURELIA.
+
+Official App Name: AURELIA
+
+Official Tagline: Your Life, Your Dreams, Your Choices — Your Trusted Companion Through Every Chapter.
+
+This is an update and improvement task for the existing AURELIA application. Do not unnecessarily rebuild the app from scratch or remove existing working features. First inspect the current project, understand its architecture, existing screens, database, navigation, and implemented functionality. Then apply all the updates described below while preserving the existing AURELIA identity and useful functionality.
+
+This is not a UI-only redesign. Every feature, button, form, navigation action, database operation, reminder, and system integration must work correctly.
+
+Primary objectives:
+
+1. Fix all currently identified UI and functional problems.
+2. Make all dashboard feature cards exactly the same size.
+3. Improve My Style Studio and its outfit-generation and saving workflow.
+4. Introduce a proper Dress Collection workflow inside My Wardrobe.
+5. Rebuild My Memory around user-created albums.
+6. Improve task date and time selection.
+7. Fix the crashing AURELIA SAFE SOS feature.
+8. Rename Travel Suggestions to Travel Plan and implement mood-based destination discovery.
+9. Remove unnecessary top spacing from every feature screen.
+10. Implement reliable back navigation throughout the entire app.
+11. Thoroughly test the entire application and fix crashes, errors, and incomplete functionality.
+
+---
+
+PART 1 — GLOBAL DESIGN AND DASHBOARD UPDATES
+
+1.1 Dashboard Feature Card Consistency
+
+Inspect the main dashboard.
+
+Currently, some feature cards appear larger or taller than others. This must be corrected.
+
+Strict requirement: Every main feature card must have exactly the same dimensions.
+
+- Same width.
+- Same height.
+- Same internal padding.
+- Same corner radius.
+- Same icon container dimensions.
+- Same visual alignment.
+- Consistent text positioning.
+
+Do not allow one card to become taller simply because its title contains two lines.
+
+For example, both "My Style Studio" and "Travel Plan" must occupy exactly the same card dimensions.
+
+Use a consistent two-column grid layout where appropriate.
+
+Long titles should wrap neatly within the fixed card dimensions. Adjust typography and line spacing rather than increasing individual card sizes.
+
+Maintain equal spacing between every row and column.
+
+The dashboard should look balanced, clean, premium, and professionally aligned.
+
+1.2 Dashboard Feature Order
+
+Maintain the existing AURELIA dashboard structure and include these primary features:
+
+1. My Style Studio
+2. Travel Plan
+3. My Health Care
+4. My Exercise
+5. My Nutrition
+6. My Wallet
+7. My Memory
+8. My Personal Space
+9. My Calendar
+10. My Tasks
+
+Do not create a separate Reminder feature card on the dashboard.
+
+Important: The independent Reminder feature must not appear as a main dashboard feature. Reminder configuration and notification preferences should be accessible through Settings and through the relevant feature's own scheduling workflow.
+
+1.3 Dashboard Header
+
+Maintain the existing greeting and branding structure:
+
+- Personalized greeting: "Good Morning, [Profile Name]"
+- App name: AURELIA
+- Official tagline below the app name.
+
+Do not use "AURELIA" as the user's profile name.
+
+Do not display unnecessary messages about account creation, login, registration, or authentication.
+
+1.4 Bottom Navigation
+
+Maintain the existing bottom navigation:
+
+- Home
+- Calendar
+- Tasks
+- Save
+
+The Save section opens AURELIA SAFE.
+
+Ensure that all bottom navigation items work correctly and retain appropriate navigation state.
+
+---
+
+PART 2 — MY STYLE STUDIO: COMPLETE OUTFIT GENERATOR IMPROVEMENT
+
+This is one of the most important parts of this update.
+
+Inspect the existing My Style Studio implementation and improve it according to the following exact requirements.
+
+The user should be able to visually select clothing, customize colors, assemble outfits, and save the complete outfit in a vertical outfit-preview format.
+
+2.1 My Style Studio Main Sections
+
+Maintain these main sections:
+
+1. Outfit Generator
+2. Catalog
+3. Wardrobe
+4. My Outfits
+
+Keep the navigation clear and consistent.
+
+2.2 Clothing Categories
+
+Maintain a rich clothing catalog with multiple designs and styles.
+
+Include categories such as:
+
+- Shirts
+- Tops
+- T-shirts
+- Blouses
+- Dresses
+- Skirts
+- Pants
+- Jeans
+- Trousers
+- Traditional outfits
+- Three-piece outfits
+- Other relevant clothing categories
+- Shoes
+
+Provide a large variety of clothing designs, silhouettes, and styles.
+
+Each catalog item should have:
+
+- A unique design.
+- A proper clothing illustration.
+- A design name.
+- A category.
+- A default color.
+- An available color-customization option.
+
+Avoid repeating the same basic design with only a different name.
+
+2.3 IMPORTANT: Outfit Generator Must Use Full Clothing Shapes
+
+The Outfit Generator must not display only color circles, color palettes, small symbols, or abstract placeholders.
+
+Every clothing selection must have an actual recognizable clothing illustration.
+
+For example:
+
+- A shirt must display a complete shirt silhouette.
+- A top must display a complete top silhouette.
+- A pair of pants must display a complete pants silhouette.
+- A skirt must display a complete skirt silhouette.
+- A shoe must display a complete shoe silhouette.
+- A bag must display a complete bag silhouette.
+
+The illustrations should be recognizable even before the user selects a color.
+
+Internal Clothing Illustration Engine
+
+Build the necessary illustration and rendering system internally inside the application.
+
+The system must automatically create, manage, and render the clothing illustrations.
+
+Use a suitable combination of:
+
+- Original vector-style garment illustrations.
+- SVG or equivalent vector drawing assets.
+- Android Canvas/Path rendering where appropriate.
+- Reusable garment templates.
+- Separate fill and outline layers.
+- Independently customizable clothing color layers.
+- Scalable rendering that preserves garment proportions.
+- Local asset storage and caching.
+
+The system should generate or provide a reusable library of garment illustrations for all catalog items.
+
+For each clothing design, maintain the actual garment shape and its visual details, including sleeves, collars, waistlines, pockets, buttons, seams, shoe soles, straps, and other relevant features.
+
+Color changes must affect the garment's fill area without destroying its outline, shape, texture, or important details.
+
+Where possible, support subtle patterns, fabric variations, and decorative details.
+
+Critical user experience rule:
+
+Do not show the user any technical configuration related to SVG, vector generation, Canvas, paths, rendering engines, asset creation, or programming.
+
+The user must not need to select an illustration engine, create a vector, upload a vector, configure a template, or manually prepare a garment shape.
+
+The application must handle all of this automatically.
+
+The user should only see the finished clothing illustrations and the normal clothing-selection interface.
+
+2.4 Outfit Composition Layout
+
+The Outfit Generator must follow this exact visual arrangement.
+
+<pre>
+          OUTFIT PREVIEW
+
+          [ UPPER PART ]
+          Complete shirt / top
+          Full garment illustration
+
+          [ LOWER PART ]
+          Complete pants / skirt
+          Full garment illustration
+
+          [ SHOES ]
+          Complete shoe illustration
+
+          [ OPTIONAL ACCESSORY ]
+          Bag / handbag
+          Positioned beside the outfit
+</pre>The three primary clothing components must appear vertically, one below another.
+
+Required order:
+
+1. Upper Part
+2. Lower Part
+3. Shoes
+
+Do not introduce a separate Middle Part.
+
+Do not place the upper garment, lower garment, and shoes side by side in the final outfit preview.
+
+Do not use a horizontal three-card layout for the saved outfit composition.
+
+The final preview should look like a vertically arranged fashion composition or outfit board.
+
+Optional Accessories
+
+Allow an optional bag or handbag.
+
+The bag may appear beside the vertical clothing composition, preferably on one side, without disturbing the main vertical arrangement.
+
+The accessory must have its own recognizable illustration and independent color customization.
+
+Accessories are optional and must not be required to complete an outfit.
+
+2.5 Clothing Selection Workflow
+
+Implement the following workflow.
+
+Step 1 — Select Upper Part
+
+The user opens Outfit Generator and selects the Upper Part section.
+
+Show available shirts, tops, blouses, T-shirts, and other appropriate upper garments.
+
+Each item must display its complete garment illustration.
+
+When the user taps a garment:
+
+- Select that garment.
+- Display its complete shape in the outfit preview.
+- Show the selected design name.
+- Provide a direct Color option.
+- Provide a Change option to select a different design.
+- Provide a Remove option if the user wants to remove the selection.
+
+Step 2 — Select Lower Part
+
+After selecting the upper garment, the user selects the Lower Part.
+
+Display appropriate options such as:
+
+- Pants
+- Jeans
+- Trousers
+- Skirts
+- Other supported lower garments.
+
+Each item must have a complete, recognizable garment illustration.
+
+When selected, it must appear directly below the upper garment in the preview.
+
+Step 3 — Select Shoes
+
+Display a range of shoe designs, such as:
+
+- Sneakers
+- Flats
+- Sandals
+- Heels
+- Boots
+- Other shoe styles.
+
+Each shoe must have its own full illustration.
+
+After selection, show it below the lower garment.
+
+Step 4 — Optional Bag or Accessory
+
+Allow the user to select an optional bag or handbag.
+
+Show the selected bag beside the vertical outfit preview.
+
+Provide independent color customization.
+
+Step 5 — Final Outfit Preview
+
+Immediately display all selected items in the correct vertical order.
+
+The preview must update live whenever the user:
+
+- Changes a garment.
+- Changes a color.
+- Removes a garment.
+- Selects different shoes.
+- Adds or removes an accessory.
+
+The user should always see the complete current outfit.
+
+2.6 Independent Color Customization
+
+This is a mandatory feature.
+
+Every selected garment must have its own Color button.
+
+For example:
+
+Upper Part:
+
+- Select a shirt.
+- Tap Color.
+- Open a color-selection interface.
+- Select any available color.
+- Immediately recolor the complete shirt illustration.
+
+Lower Part:
+
+- Tap Color for the selected pants.
+- Choose a different color.
+- Immediately recolor the complete pants illustration.
+
+Shoes:
+
+- Tap Color.
+- Choose another color.
+- Immediately recolor the entire shoe illustration.
+
+Optional Bag:
+
+- Provide the same independent color-selection process.
+
+Color Picker Requirements
+
+Provide a rich color-selection interface.
+
+Include:
+
+- Multiple pink shades.
+- Red shades.
+- Blue shades.
+- Navy.
+- Purple.
+- Lavender.
+- Green shades.
+- Mint.
+- Yellow.
+- Orange.
+- Brown.
+- Beige.
+- Cream.
+- White.
+- Black.
+- Grey.
+- Pastel colors.
+- Neutral colors.
+- Additional color variations.
+
+Also include a custom color-selection option where technically practical.
+
+Show color names or HEX values where useful.
+
+The user must be able to select any color directly from the selected garment's own Color option.
+
+Do not make the user select only a color circle without seeing the garment.
+
+The actual full garment illustration must change to the selected color immediately.
+
+The selected color must remain associated with that particular garment only.
+
+Changing the shirt color must not change the pants, shoes, or bag.
+
+Changing the pants color must not change the shirt.
+
+The same independence applies to every other clothing component.
+
+Maintain garment outlines, details, shadows, and patterns after recoloring.
+
+2.7 Generate Outfit and Save Workflow
+
+When the user finishes selecting the upper garment, lower garment, shoes, and optional accessory, provide a clear Generate Outfit action.
+
+When tapped:
+
+1. Validate the selected outfit components.
+2. Generate the final vertical outfit preview.
+3. Show the complete outfit.
+4. Allow the user to enter an occasion name.
+5. Allow the user to save the outfit.
+
+Examples of occasion names:
+
+- Casual Day
+- Office Look
+- University Outfit
+- Party Look
+- Wedding
+- Travel Outfit
+- Winter Look
+- Evening Look
+- Custom Occasion Name
+
+The occasion name must be editable.
+
+The user must be able to rename an already saved outfit.
+
+Allow the user to save multiple outfits with different occasion names.
+
+Save the complete outfit configuration locally, including:
+
+- Upper garment design ID.
+- Upper garment color.
+- Lower garment design ID.
+- Lower garment color.
+- Shoe design ID.
+- Shoe color.
+- Optional accessory design ID.
+- Optional accessory color.
+- Occasion name.
+- Creation date.
+- Last modified date.
+
+Do not save only a flattened screenshot as the primary outfit record.
+
+Save the underlying garment selections and colors so that the user can reopen and edit the outfit later.
+
+---
+
+PART 3 — MY OUTFITS: MATCH THE OUTFIT GENERATOR PREVIEW
+
+This requirement is especially important.
+
+The saved outfits inside My Outfits must use exactly the same vertical composition as the Outfit Generator preview.
+
+Do not use the current horizontal card arrangement where shirt, pants, and shoes appear side by side.
+
+Required Saved Outfit Format
+
+Each saved outfit should display:
+
+<pre>
+        OCCASION NAME
+
+        Complete Outfit Preview
+
+        [ Upper Part ]
+        Full shirt / top illustration
+        Design name + selected color
+
+        [ Lower Part ]
+        Full pants / skirt illustration
+        Design name + selected color
+
+        [ Shoes ]
+        Full shoe illustration
+        Design name + selected color
+
+        [ Optional Bag ]
+        Full bag illustration
+        Selected color
+
+        Edit | Rename | Duplicate | Delete
+</pre>The outfit must be displayed vertically.
+
+The same saved outfit must visually match the final composition created in the Outfit Generator.
+
+Do not create a different layout for saved outfits.
+
+Saved Outfit Actions
+
+Each saved outfit must support:
+
+- Open full preview.
+- Edit outfit.
+- Change upper garment.
+- Change lower garment.
+- Change shoes.
+- Change individual colors.
+- Add or remove an optional bag.
+- Rename occasion.
+- Duplicate outfit.
+- Delete outfit with confirmation.
+
+All changes must update the local database.
+
+After editing, the saved outfit must retain the new composition and colors.
+
+---
+
+PART 4 — MY WARDROBE: INTRODUCE DRESS COLLECTION
+
+Improve the existing My Wardrobe section.
+
+Currently, the interface provides a direct photo-import workflow. Replace this with a more organized collection-based workflow.
+
+4.1 Wardrobe Main Screen
+
+Inside My Wardrobe, provide a clear section called:
+
+Dress Collection
+
+The user should be able to create and manage personal clothing collections.
+
+Do not make direct photo import the only primary workflow.
+
+Provide a clear Create Collection or New Dress Collection option.
+
+4.2 Create Dress Collection Workflow
+
+When the user taps Create Collection, open a form with:
+
+- Collection name.
+- Clothing name.
+- Clothing category.
+- Clothing photograph.
+- Optional description.
+- Optional color.
+- Optional notes.
+
+Allow the user to upload a clothing photograph using the Android Photo Picker or Gallery.
+
+The user should be able to choose a picture of their own clothing.
+
+For example:
+
+Collection name: My Casual Wear
+
+Items inside the collection:
+
+- White Shirt — photo
+- Black Jeans — photo
+- Pink Top — photo
+- Blue Dress — photo
+- White Sneakers — photo
+
+The user may create multiple collections.
+
+Examples:
+
+- My Casual Collection
+- Office Wear
+- Party Dresses
+- Traditional Dresses
+- Winter Collection
+- Shoes Collection
+- Custom Collection
+
+4.3 Collection Management
+
+Each collection should have:
+
+- Collection name.
+- Collection cover image, where available.
+- Total item count.
+- Creation date.
+- Edit option.
+- Delete option.
+
+When the user opens a collection, display all clothing items inside it.
+
+Each clothing item must support:
+
+- Open full image.
+- Edit name.
+- Change category.
+- Replace image.
+- Edit description.
+- Delete item.
+
+Allow the user to add multiple photographs over time.
+
+Deleting a collection must show a confirmation dialog.
+
+Explain whether deleting the collection will also delete its associated items and images.
+
+Use safe deletion logic and prevent accidental data loss.
+
+4.4 Wardrobe Storage
+
+All wardrobe collections, metadata, and imported images must be stored locally.
+
+Use Android-compatible persistent media storage and proper URI handling.
+
+Do not depend on temporary image-picker URIs.
+
+The application must retain access to saved images after restarting.
+
+Do not mix user-uploaded wardrobe items with default catalog illustrations unless the user explicitly chooses to use them together.
+
+---
+
+PART 5 — FEATURE SCREEN TOP SPACING AND NAVIGATION HEADER
+
+Inspect all feature screens.
+
+The screenshots show excessive blank space between the Android status bar/top system area and the feature's header.
+
+This must be corrected.
+
+5.1 Remove Unnecessary Top Gaps
+
+Every feature screen must begin from the correct top content position.
+
+Do not add a large artificial blank area above:
+
+- Back button.
+- Feature title.
+- Subtitle.
+- Tabs.
+- Main content.
+
+The feature header should appear immediately below the appropriate Android system inset.
+
+Respect the Android status bar and edge-to-edge display requirements.
+
+Do not draw text underneath the status bar.
+
+Do not use arbitrary large top margins or unnecessary empty containers.
+
+5.2 Consistent Feature Header
+
+Use a consistent header structure:
+
+<pre>
+[Back Arrow]  Feature Name
+              Optional subtitle / summary
+
+------------------------------------------------
+Feature tabs or primary content
+</pre>The back button and title should be aligned properly.
+
+Use a consistent header height, typography, and spacing throughout the application.
+
+Avoid excessive whitespace.
+
+Do not remove necessary spacing for readability.
+
+---
+
+PART 6 — BACK NAVIGATION THROUGHOUT THE ENTIRE APP
+
+This is a mandatory global requirement.
+
+Every feature must support proper back navigation at every depth.
+
+The user must never become trapped inside a screen, tab, form, dialog, preview, or nested page.
+
+6.1 Required Back Navigation
+
+Implement back navigation for:
+
+- Main feature screens.
+- Feature tabs.
+- Subsections.
+- Details screens.
+- Create forms.
+- Edit forms.
+- Image previews.
+- Video previews.
+- Album details.
+- Collection details.
+- Outfit details.
+- Outfit editor.
+- Color picker.
+- Travel results.
+- Travel search pages.
+- Settings subpages.
+- SOS contact management.
+- Safe Journey screens.
+- Every other nested screen.
+
+6.2 Navigation Behavior
+
+Use a proper navigation stack.
+
+When the user taps the visible back arrow:
+
+- Return to the immediately previous screen.
+- Preserve the previous screen's state where appropriate.
+- Do not unexpectedly return to the dashboard if the previous screen was another subsection.
+
+Also support the Android system Back gesture/button.
+
+The system Back action and the visible Back button must follow the same navigation logic.
+
+When a form contains unsaved changes, ask whether the user wants to discard them.
+
+When a modal or dialog is open, the first Back action should close the modal before navigating away.
+
+Do not create multiple duplicate copies of the same screen in the navigation stack.
+
+Prevent accidental navigation loops.
+
+---
+
+PART 7 — MY TASKS: DIRECT DATE AND TIME SELECTION
+
+Inspect the existing Add Task interface.
+
+Currently, the scheduling interface shows shortcuts such as:
+
+- +1h
+- +1d
+
+These should not be the primary date/time selection method.
+
+Replace this shortcut-based scheduling interface with direct date and time pickers.
+
+7.1 Add/Edit Task Form
+
+Provide the following fields:
+
+- Task Title.
+- Notes / Details.
+- Category.
+- Priority.
+- Date.
+- Time.
+- Optional checklist items.
+- Repeat frequency.
+- Reminder enable/disable.
+
+7.2 Date Picker
+
+The user must be able to directly select a date using a calendar-style date picker.
+
+Do not require the user to calculate dates using +1 day or similar shortcuts.
+
+7.3 Time Picker
+
+Provide a dedicated time picker.
+
+The user should be able to select the exact hour and minute.
+
+Use an appropriate 12-hour or 24-hour interface based on the app's locale/settings.
+
+Date and time must be independently editable.
+
+For example:
+
+Date: 15 December 2026
+
+Time: 05:30 PM
+
+7.4 Task Scheduling
+
+Save the selected date and time correctly.
+
+Validate invalid or past scheduling selections where appropriate.
+
+Display the selected date and time clearly in the task details.
+
+Allow users to edit the date and time later.
+
+7.5 Repeat Options
+
+Provide suitable repeat options:
+
+- None.
+- Daily.
+- Weekly.
+- Monthly.
+- Yearly.
+- Custom repeat.
+
+Ensure recurring tasks are generated and displayed correctly without creating duplicate records.
+
+---
+
+PART 8 — MY MEMORY: USER-CREATED ALBUM SYSTEM
+
+Rework My Memory.
+
+The current interface displays predefined albums such as:
+
+- Childhood.
+- Friends.
+- Family.
+- Travel.
+
+Do not automatically create these albums.
+
+The album list must initially be empty for a new user.
+
+The user must create every album manually.
+
+8.1 Empty State
+
+When there are no albums, display a clean empty state.
+
+Example:
+
+"No albums yet"
+
+"Create your first album to organize your memories."
+
+Provide a Create Album button.
+
+Do not show predefined albums.
+
+Do not automatically insert sample memories or default albums.
+
+8.2 Create Album Workflow
+
+When the user taps Create Album, show:
+
+- Album name.
+- Album cover image, optional.
+- Short description, optional.
+- Create button.
+
+The user can manually choose any album name.
+
+Examples may be shown only as suggestions, not automatically created albums.
+
+8.3 Album Details
+
+After creating an album, the user can open it.
+
+Inside the album, provide:
+
+- Add Photo.
+- Add Video.
+- Add File.
+- Add Memory.
+- Search.
+- Sort.
+- Edit Album.
+- Delete Album.
+
+The user should be able to upload photographs, videos, and supported files.
+
+Use Android Photo Picker and appropriate file selection APIs.
+
+8.4 Memory Item Management
+
+Each memory item should support:
+
+- Open.
+- Preview.
+- Rename.
+- Add description.
+- Add date.
+- Add notes.
+- Mark as favorite.
+- Move to another album.
+- Delete.
+
+Allow multiple files inside the same album.
+
+Display images and videos using suitable thumbnails.
+
+Open full-resolution content when requested.
+
+8.5 Album Management
+
+The user must be able to:
+
+- Create multiple albums.
+- Rename albums.
+- Change album cover.
+- Add more memories.
+- Move memories between albums.
+- Delete individual memories.
+- Delete complete albums.
+
+Show confirmation before deleting an album.
+
+Explain whether its contents will also be deleted.
+
+Use safe database transactions to avoid orphaned records and accidental loss.
+
+8.6 Local Storage
+
+Store album data and memory metadata locally.
+
+Store imported media using persistent Android-compatible storage.
+
+Ensure that uploaded files remain accessible after the application restarts.
+
+Do not automatically upload private memories to any cloud service.
+
+---
+
+PART 9 — AURELIA SAFE: FIX SOS CRASH AND REMOVE TEST MODE
+
+This is a critical bug-fix requirement.
+
+The existing application currently crashes when the user taps the SOS button.
+
+You must identify the actual cause of this crash and fix it.
+
+Do not merely hide the SOS button, remove its click listener, or replace it with a fake screen.
+
+The SOS feature must work reliably.
+
+9.1 Remove Test Mode
+
+Remove the Test Mode toggle and related test-mode interface from AURELIA SAFE.
+
+There should be no Test Mode switch.
+
+The main SOS interface should be directly accessible.
+
+Do not require the user to enable Test Mode before using SOS.
+
+9.2 Main SOS Interface
+
+Provide:
+
+- A clearly visible SOS button.
+- Current location status.
+- Trusted emergency contacts.
+- Emergency Dialer option.
+- Safe Journey functionality.
+- Appropriate permission status.
+- Clear emergency instructions.
+
+Keep the interface simple and fast.
+
+9.3 Trusted Contacts
+
+Allow the user to save approximately 10–15 trusted emergency contacts.
+
+Each contact should support:
+
+- Contact name.
+- Phone number.
+- Add contact.
+- Edit contact.
+- Delete contact.
+- Set priority.
+- Validate phone number.
+
+Allow the user to select contacts from the phone's contact picker when permission is granted.
+
+Manual entry should also be supported.
+
+Store trusted contacts locally.
+
+9.4 SOS Activation Workflow
+
+When the user presses the SOS button:
+
+1. Prevent accidental repeated taps.
+2. Validate whether emergency contacts are available.
+3. Check location permission.
+4. Retrieve the latest available location when permitted.
+5. Prepare the emergency message.
+6. Include a Google Maps-compatible location link when location is available.
+7. Present the supported emergency communication action.
+
+Example emergency message:
+
+"I need help. This is an emergency. My current location: [Google Maps Location Link]"
+
+If location is unavailable, do not generate a fake location.
+
+Provide an appropriate message without a location link.
+
+9.5 SMS and Dialer Integration
+
+Use supported Android APIs and permission rules.
+
+If direct SMS sending is technically supported, permitted by the target Android version, and allowed under the app's distribution policies, implement it correctly with explicit permission handling.
+
+If direct SMS sending is unavailable or restricted:
+
+- Open the Android SMS composer.
+- Pre-fill the emergency message.
+- Include the selected recipient or recipients where supported.
+- Allow the user to send it manually.
+
+Do not claim that an SMS has been sent unless the application receives reliable confirmation of the relevant sending result.
+
+Do not claim that a recipient has received or read the message.
+
+Provide an Emergency Dialer action using supported Android intents.
+
+Do not automatically call an emergency number without an explicit user action.
+
+9.6 SOS Permissions and Failure Handling
+
+Handle:
+
+- Location permission denied.
+- Location services disabled.
+- No GPS signal.
+- No network.
+- No SIM card.
+- SMS permission denied.
+- No available emergency contacts.
+- Invalid phone number.
+- Unsupported device functionality.
+- Android activity unavailable.
+- SMS composer unavailable.
+- Location retrieval timeout.
+
+Every situation must produce a clear, understandable message rather than an application crash.
+
+Request necessary permissions at the appropriate time and explain why they are needed.
+
+Do not wait until an actual emergency to discover that the necessary permission is missing.
+
+Provide a contact and permission setup section before an emergency occurs.
+
+9.7 Fix the Existing SOS Crash
+
+Investigate the current implementation.
+
+Inspect:
+
+- SOS button click handler.
+- Android Intent configuration.
+- Runtime permission checks.
+- Location provider.
+- Location callbacks.
+- SMS integration.
+- Contact data retrieval.
+- Null values.
+- Activity and context references.
+- Lifecycle handling.
+- Navigation state.
+- Background operations.
+- Exception handling.
+
+Use Logcat and stack traces to identify the exact crash source.
+
+Fix the underlying problem.
+
+Test the SOS flow on supported Android versions and devices.
+
+The application must never crash because a permission is denied or a device capability is unavailable.
+
+Important: An SOS interface cannot guarantee mobile-network delivery or emergency-service response. Communicate technical limitations honestly.
+
+---
+
+PART 10 — TRAVEL PLAN: MOOD-BASED DESTINATION DISCOVERY
+
+Rename the dashboard feature:
+
+Travel Suggestions → Travel Plan
+
+This feature should help users discover destinations based on their current mood.
+
+It must not simply display a fixed list of destinations.
+
+It should use mood-specific search logic and destination recommendations.
+
+10.1 Travel Plan Main Screen
+
+Create an attractive, premium travel-discovery interface.
+
+The main screen should include:
+
+- A short introduction.
+- Mood selection.
+- Destination region selection.
+- Search button.
+
+Example introduction:
+
+"Where does your mood want to take you?"
+
+10.2 Mood Selection
+
+Provide multiple selectable moods.
+
+Examples:
+
+1. Relaxed & Peaceful
+2. Adventure Seeker
+3. Romantic Escape
+4. Nature Lover
+5. Beach Lover
+6. Mountain Explorer
+7. Luxury & Comfort
+8. Cultural Explorer
+9. Historical Discovery
+10. Spiritual & Peaceful
+11. Fun & Entertainment
+12. Photography & Scenic Views
+13. Shopping & City Life
+14. Solo Journey
+15. Family Vacation
+16. Friends Trip
+17. Budget Travel
+18. Refresh My Mind
+
+Use attractive visual cards or icons.
+
+Each mood must have its own identity.
+
+Allow the user to select one mood before searching.
+
+10.3 Destination Region Selection
+
+Provide two clearly visible options:
+
+- Inside Country
+- Outside Country
+
+The user must choose whether they want a destination inside their country or outside their country.
+
+For the current Bangladesh-focused experience:
+
+- Inside Country means destinations within Bangladesh.
+- Outside Country means destinations outside Bangladesh.
+
+Keep the country configuration flexible so it can be changed through future app settings if needed.
+
+10.4 Mood-Specific Search Prompt Engine
+
+This is the most important part of Travel Plan.
+
+Build an internal mood-based prompt and search-query generation engine.
+
+Each mood must have its own customized search logic.
+
+Do not use one generic search query for every mood.
+
+Do not return the same destinations for every mood regardless of selection.
+
+The application should internally combine:
+
+- Selected mood.
+- Selected destination region.
+- Travel preferences, where available.
+- Relevant destination types.
+- Travel experience.
+- Suitable activities.
+- Natural surroundings.
+- Budget preferences, if supplied.
+
+Examples of Mood-Based Search Logic
+
+Relaxed & Peaceful
+
+Prioritize:
+
+- Quiet resorts.
+- Peaceful natural destinations.
+- Lakes.
+- Calm beaches.
+- Green countryside.
+- Wellness retreats.
+- Less crowded destinations.
+
+Adventure Seeker
+
+Prioritize:
+
+- Hiking destinations.
+- Trekking routes.
+- Mountain activities.
+- Water sports.
+- Adventure parks.
+- Outdoor exploration.
+
+Romantic Escape
+
+Prioritize:
+
+- Romantic resorts.
+- Scenic viewpoints.
+- Couple-friendly destinations.
+- Beautiful beaches.
+- Private nature retreats.
+- Romantic city experiences.
+
+Nature Lover
+
+Prioritize:
+
+- Forests.
+- Waterfalls.
+- Green landscapes.
+- National parks.
+- Hills.
+- Rivers.
+- Natural viewpoints.
+
+Beach Lover
+
+Prioritize:
+
+- Coastal destinations.
+- Beaches.
+- Island experiences.
+- Beach resorts.
+- Water activities.
+
+Mountain Explorer
+
+Prioritize:
+
+- Mountains.
+- Hill stations.
+- Trekking areas.
+- Scenic mountain roads.
+- Mountain resorts.
+
+Cultural Explorer
+
+Prioritize:
+
+- Museums.
+- Local traditions.
+- Cultural districts.
+- Heritage locations.
+- Traditional markets.
+- Local food experiences.
+
+Historical Discovery
+
+Prioritize:
+
+- Historical sites.
+- Ancient architecture.
+- Heritage buildings.
+- Archaeological locations.
+- Historic cities.
+
+Luxury & Comfort
+
+Prioritize:
+
+- Premium hotels.
+- Luxury resorts.
+- High-quality hospitality.
+- Scenic luxury experiences.
+- Premium travel destinations.
+
+Photography & Scenic Views
+
+Prioritize:
+
+- Scenic viewpoints.
+- Beautiful landscapes.
+- Sunrise and sunset locations.
+- Architecture.
+- Photogenic natural destinations.
+
+Budget Travel
+
+Prioritize:
+
+- Affordable destinations.
+- Budget accommodation.
+- Low-cost travel experiences.
+- Accessible transport.
+- Economical attractions.
+
+These are different search strategies, not a static hardcoded destination list.
+
+Create equivalent mood-specific logic for all available moods.
+
+10.5 Search Button and External Browser Integration
+
+When the user selects a mood and destination region and taps Search, the application should initiate a relevant online destination search.
+
+Use an appropriate external browser or supported Android search intent.
+
+Google Search may be used as the primary search provider.
+
+Chrome may be used when installed and available, but the feature must not depend exclusively on Chrome.
+
+If Chrome is unavailable, open the default browser through a supported Android intent.
+
+The app must construct a search query based on the selected mood and region.
+
+Examples:
+
+Mood: Relaxed & Peaceful
+
+Region: Inside Country
+
+Search query should focus on peaceful and relaxing travel destinations in Bangladesh.
+
+Mood: Adventure Seeker
+
+Region: Outside Country
+
+Search query should focus on international adventure travel destinations.
+
+Mood: Romantic Escape
+
+Region: Inside Country
+
+Search query should focus on romantic destinations and suitable stays within Bangladesh.
+
+Every mood must generate its own relevant search query.
+
+Do not use an identical generic URL or query for every mood.
+
+Use URL encoding correctly.
+
+Example search URL structure:
+
+https://www.google.com/search?q=[URL_ENCODED_MOOD_SPECIFIC_QUERY]
+
+The search should be opened through an appropriate Android browser intent.
+
+Do not assume that a browser is installed.
+
+Provide an understandable fallback if no browser can be opened.
+
+10.6 Optional In-App Destination Results
+
+Where a supported online search or destination-data source is available, the application may also display destination recommendations inside Travel Plan.
+
+A recommendation may include:
+
+- Destination name.
+- Country.
+- Why it matches the selected mood.
+- Suitable activities.
+- Travel highlights.
+- Estimated travel style.
+- Relevant photographs when available.
+- Map or Google Maps search link.
+- External source link.
+
+Do not fabricate destination information, opening hours, travel costs, availability, or safety claims.
+
+If reliable online information is unavailable, clearly direct the user to the external search results instead.
+
+10.7 Search Diversity
+
+Ensure that:
+
+- Different moods generate different search queries.
+- Inside Country and Outside Country produce different search scopes.
+- The selected mood materially affects the search.
+- Search results are not replaced with a fixed hardcoded list.
+- Changing the mood updates the search query.
+- The user can search again with another mood.
+
+Travel Plan may require internet access.
+
+All other unrelated application features should remain usable offline.
+
+---
+
+PART 11 — CENTRALIZED REMINDER AND NOTIFICATION SYSTEM
+
+Do not create a separate main dashboard Reminder feature.
+
+Instead, maintain one centralized reminder engine used by relevant modules.
+
+Reminder configuration should be accessible from:
+
+- Settings.
+- Individual feature scheduling forms.
+
+Relevant modules may include:
+
+- My Tasks.
+- My Calendar.
+- My Health Care.
+- My Exercise.
+- My Nutrition.
+- My Wallet.
+- Other modules where reminders are genuinely useful.
+
+11.1 Reminder Settings
+
+Inside Settings, provide:
+
+- Enable/disable notifications.
+- Enable/disable reminders.
+- Vibration on/off.
+- Notification sound selection.
+- Custom uploaded notification sound.
+- Reminder behavior preferences.
+
+11.2 Individual Reminder Scheduling
+
+Where a feature supports a reminder, allow the user to choose:
+
+- Date.
+- Time.
+- Optional advance notification.
+- Repeat frequency.
+- Enable/disable reminder.
+
+Use direct date and time selection.
+
+Do not rely exclusively on +1h or +1d shortcuts.
+
+11.3 Technical Reliability
+
+Use suitable Android scheduling mechanisms.
+
+Use AlarmManager where exact timing is necessary and permission is available.
+
+Use WorkManager for appropriate deferrable background tasks.
+
+Handle:
+
+- Notification permission.
+- Exact alarm permission where applicable.
+- Device restart.
+- Timezone changes.
+- Daylight-saving changes.
+- Updated reminder times.
+- Deleted tasks.
+- Duplicate notifications.
+- Repeating schedules.
+
+Do not promise guaranteed exact notifications when Android system restrictions prevent them.
+
+Ensure that editing or deleting a task also updates or cancels its scheduled reminder.
+
+---
+
+PART 12 — OTHER EXISTING AURELIA FEATURES
+
+Preserve and verify the functionality of all existing modules.
+
+Do not remove previously implemented features simply to simplify development.
+
+12.1 My Health Care
+
+Maintain:
+
+- Menstrual cycle tracking.
+- Period start and end date.
+- Cycle history.
+- Period predictions.
+- Symptoms.
+- Mood journal.
+- Personal care tracking.
+- Relevant reminders.
+- Calendar integration.
+- Basic reports and history.
+
+Keep private health records local.
+
+Clearly communicate that predictions are estimates and that AURELIA does not diagnose medical conditions or replace professional medical care.
+
+12.2 My Exercise
+
+Maintain:
+
+- Custom exercise creation.
+- Exercise name.
+- Exercise description.
+- Exercise category.
+- Image upload.
+- Video upload.
+- Exercise instructions.
+- Schedule.
+- Progress tracking.
+- Exercise history.
+- Relevant reminders.
+
+Allow users to attach photos and videos from their device.
+
+Ensure media previews and playback work correctly.
+
+12.3 My Nutrition
+
+Maintain:
+
+- Meal planning.
+- Food records.
+- Nutrition notes.
+- Water tracking.
+- Daily tracking.
+- Weekly/monthly history.
+- Relevant reminders.
+- Nutrition guide documents where implemented.
+
+Allow users to store personal records locally.
+
+Avoid unsupported medical or nutritional guarantees.
+
+12.4 My Wallet
+
+Maintain:
+
+- Income records.
+- Expense records.
+- Categories.
+- Monthly summary.
+- Budget tracking.
+- Savings goals.
+- Transaction history.
+- Charts and reports.
+- Data export where supported.
+
+All financial records must remain local.
+
+Do not request banking passwords or sensitive financial login credentials.
+
+12.5 My Personal Space
+
+Maintain:
+
+- Personal folders.
+- Documents.
+- Notes.
+- Audio notes.
+- Voice recordings.
+- File upload.
+- File preview.
+- Rename.
+- Move.
+- Delete.
+- Search.
+
+Ensure that recording, playback, and file access work correctly.
+
+12.6 My Calendar
+
+Maintain:
+
+- Monthly view.
+- Weekly view.
+- Daily view.
+- Event creation.
+- Event editing.
+- Event deletion.
+- Recurring events.
+- Birthday reminders.
+- Task integration.
+- Relevant notifications.
+
+Maintain the soft pink signature calendar design.
+
+12.7 My Tasks
+
+Maintain:
+
+- Task creation.
+- Task editing.
+- Task deletion.
+- Priority.
+- Category.
+- Notes.
+- Checklist.
+- Completion status.
+- Repeat schedule.
+- Direct date picker.
+- Direct time picker.
+- Optional reminder.
+
+Do not introduce duplicate task records when recurring schedules are processed.
+
+---
+
+PART 13 — PROFILE AND SETTINGS
+
+13.1 Profile
+
+Keep the profile simple and optional.
+
+Allow the user to add:
+
+- Profile picture.
+- Name.
+- Optional age.
+- Other optional personal details.
+
+Do not introduce login, registration, account creation, passwords, PINs, biometric authentication, or app-lock requirements.
+
+The application must open directly without an authentication gate.
+
+Do not place a Settings link inside the Profile screen.
+
+13.2 Settings
+
+Provide a dedicated Settings screen accessible from the dashboard.
+
+Include:
+
+- Theme selection.
+- Light/dark mode.
+- Language preferences where implemented.
+- Notification preferences.
+- Reminder settings.
+- Vibration.
+- Notification sound.
+- Custom notification sound.
+- Privacy information.
+- Local storage information.
+- Backup and restore.
+- Data export where supported.
+- About AURELIA.
+
+Maintain exactly these five recognizable light themes:
+
+1. Royal Lavender
+2. Blurry Magenta
+3. Mint Blossom
+4. Soft Cream
+5. Powder Blue
+
+Also maintain dark-mode support.
+
+Theme changes should apply consistently throughout the application.
+
+---
+
+PART 14 — UI/UX DESIGN REQUIREMENTS
+
+Preserve AURELIA's existing visual identity.
+
+The overall interface should be:
+
+- Premium.
+- Feminine.
+- Soft.
+- Elegant.
+- Modern.
+- Clean.
+- Comfortable to use.
+- Consistent.
+
+Use appropriate pastel colors, particularly the existing soft pink signature style.
+
+Maintain consistent:
+
+- Typography.
+- Button styles.
+- Card dimensions.
+- Corner radius.
+- Shadows.
+- Icons.
+- Spacing.
+- Input fields.
+- Navigation headers.
+
+Use tasteful floral illustrations and original decorative cartoon-style stickers where appropriate.
+
+Decorative artwork must never obstruct:
+
+- Text.
+- Buttons.
+- Forms.
+- Dates.
+- Icons.
+- Clothing illustrations.
+- Navigation.
+- Important information.
+
+Use original or appropriately licensed generic fashion and princess-style illustrations. Do not copy protected character artwork.
+
+Avoid excessive decoration.
+
+Maintain proper scrolling and responsive layouts on different Android screen sizes.
+
+---
+
+PART 15 — DATA STORAGE AND OFFLINE FUNCTIONALITY
+
+AURELIA should remain offline-first.
+
+All personal application data should be stored locally by default.
+
+Use a reliable local database such as Room with appropriate entities, relationships, migrations, and transactions.
+
+Store locally:
+
+- Profile information.
+- Wardrobe collections.
+- Clothing metadata.
+- Saved outfits.
+- Custom colors.
+- Memory albums.
+- Memory items.
+- Tasks.
+- Calendar events.
+- Health records.
+- Exercise records.
+- Nutrition records.
+- Wallet records.
+- Personal files.
+- Trusted contacts.
+- Reminder configurations.
+- App preferences.
+
+Use suitable Android file-storage APIs for photos, videos, audio, and documents.
+
+Ensure that locally saved content remains available after the app is closed and reopened.
+
+Do not introduce cloud synchronization or mandatory account creation.
+
+Travel Plan may access the internet for destination searches.
+
+Other features should not require internet unless their functionality genuinely needs it.
+
+---
+
+PART 16 — COMPLETE APPLICATION TESTING AND CRASH FIXING
+
+This section is mandatory.
+
+Do not finish the task after changing the UI.
+
+You must inspect, test, and repair the complete application.
+
+The current application has a known SOS crash. This must be fixed, but do not assume SOS is the only problematic area.
+
+16.1 Full Project Inspection
+
+Inspect:
+
+- Project structure.
+- Existing source code.
+- Navigation architecture.
+- Database schema.
+- Database migrations.
+- Android manifest.
+- Permissions.
+- Dependencies.
+- Background services.
+- Notification system.
+- Media storage.
+- Image loading.
+- Video playback.
+- Activity lifecycle.
+- UI state management.
+- External intents.
+- Browser integration.
+- Location integration.
+- SOS implementation.
+
+Identify incomplete or incorrectly implemented functionality.
+
+16.2 Crash Investigation
+
+Check for:
+
+- NullPointerException.
+- IllegalStateException.
+- IndexOutOfBoundsException.
+- ActivityNotFoundException.
+- Permission-related exceptions.
+- Database exceptions.
+- File access exceptions.
+- Invalid URI handling.
+- Memory issues.
+- Image-loading failures.
+- Video playback errors.
+- Navigation crashes.
+- Lifecycle-related crashes.
+- Background execution problems.
+- Invalid state restoration.
+- Duplicate event scheduling.
+
+Use Logcat and available debugging tools.
+
+Fix the actual source of each problem.
+
+Do not hide exceptions with empty catch blocks.
+
+Use meaningful error handling and recovery behavior.
+
+16.3 Feature-by-Feature Testing
+
+Test every major feature.
+
+Dashboard
+
+- All feature cards have identical dimensions.
+- Every card opens the correct feature.
+- Bottom navigation works.
+
+My Style Studio
+
+- Catalog opens.
+- Garment illustrations render.
+- Clothing selection works.
+- Upper Part selection works.
+- Lower Part selection works.
+- Shoes selection works.
+- Independent color selection works.
+- Full garment shapes recolor correctly.
+- Optional bag selection works.
+- Outfit preview updates live.
+- Generate Outfit works.
+- Save Outfit works.
+- Rename works.
+- Edit works.
+- Duplicate works.
+- Delete works.
+- Saved outfits use the correct vertical layout.
+
+My Wardrobe
+
+- Create collection works.
+- Add clothing image works.
+- Clothing name and category save correctly.
+- Edit works.
+- Delete works.
+- Images remain accessible after restart.
+
+My Memory
+
+- Initial album list is empty.
+- Create Album works.
+- Album cover selection works.
+- Photo upload works.
+- Video upload works.
+- File upload works.
+- Rename works.
+- Move works.
+- Delete works.
+- Album deletion works correctly.
+- Data remains after restart.
+
+My Tasks
+
+- Create task works.
+- Date selection works.
+- Time selection works.
+- Edit works.
+- Delete works.
+- Repeat scheduling works.
+- Reminder updates correctly.
+
+AURELIA SAFE
+
+- SOS button does not crash.
+- Location permission handling works.
+- Location unavailable fallback works.
+- Trusted contact management works.
+- SMS composer fallback works.
+- Emergency Dialer works.
+- Invalid contact handling works.
+- Duplicate SOS actions are prevented.
+- Safe Journey works.
+- No Test Mode remains.
+
+Travel Plan
+
+- Every mood can be selected.
+- Inside Country works.
+- Outside Country works.
+- Search generates mood-specific queries.
+- Different moods produce different search strategies.
+- Browser launch works.
+- Browser-unavailable fallback works.
+- Invalid or missing selections are handled correctly.
+
+Other Modules
+
+Test all existing Health Care, Exercise, Nutrition, Wallet, Personal Space, Calendar, and Settings workflows.
+
+16.4 Navigation Testing
+
+Test every visible Back button.
+
+Test Android system Back navigation.
+
+Test nested screens.
+
+Test modal dismissal.
+
+Test unsaved form changes.
+
+Test screen rotation and lifecycle restoration where supported.
+
+No screen should trap the user.
+
+16.5 Device and Performance Testing
+
+Test on different Android screen sizes and supported OS versions.
+
+Check:
+
+- App startup.
+- Screen transitions.
+- Scrolling.
+- Memory usage.
+- Image rendering.
+- Video playback.
+- Local database performance.
+- Background reminders.
+- App restart.
+- Data persistence.
+- Permission denial.
+- No-network behavior.
+
+Fix excessive loading times, unnecessary recomposition, memory leaks, and rendering problems.
+
+---
+
+PART 17 — FINAL DELIVERY REQUIREMENTS
+
+Do not deliver an application that merely looks complete.
+
+The implementation must be functionally complete.
+
+Do not leave:
+
+- Fake buttons.
+- Placeholder screens.
+- Dummy data presented as real user data.
+- Unimplemented actions.
+- Broken navigation.
+- Nonfunctional color controls.
+- Empty event handlers.
+- TODO implementations.
+- Unhandled crashes.
+
+Before completion:
+
+1. Build the complete Android application.
+2. Resolve build errors.
+3. Run the available automated tests.
+4. Perform manual feature testing.
+5. Verify database persistence.
+6. Verify the SOS crash fix.
+7. Verify the Outfit Generator and saved outfit layout.
+8. Verify all nested back-navigation paths.
+9. Verify Travel Plan's mood-specific search behavior.
+10. Fix every issue discovered during testing.
+
+If the development environment supports APK generation, provide the final installable APK.
+
+Also provide the updated source code and a concise implementation report describing:
+
+- Features updated.
+- Bugs identified.
+- Bugs fixed.
+- Tests performed.
+- Any Android permission or system limitations.
+- Any remaining limitations that genuinely cannot be resolved.
+
+Never claim a feature is tested or working if it was not actually tested.
+
+---
+
+FINAL STRICT INSTRUCTIONS
+
+1. Work on the existing AURELIA project and preserve all useful existing functionality.
+2. Every dashboard feature card must have exactly the same dimensions.
+3. My Style Studio must display full recognizable garment illustrations, not just color circles or placeholders.
+4. The Outfit Generator must show Upper Part, Lower Part, and Shoes vertically in that exact order.
+5. Do not introduce a separate Middle Part.
+6. Allow independent color customization for every garment.
+7. Optional bags must appear beside the main vertical outfit composition.
+8. My Outfits must save and display outfits using the exact same vertical composition as the Outfit Generator.
+9. Occasion names must be editable and renameable.
+10. My Wardrobe must use a user-created Dress Collection workflow.
+11. My Memory must begin with no predefined albums. Users create and manage their own albums.
+12. Remove excessive top spacing from all feature screens.
+13. Implement proper back navigation at every level of every feature.
+14. Task scheduling must use direct date and time pickers.
+15. Remove Test Mode from AURELIA SAFE and fix the existing SOS crash.
+16. Rename Travel Suggestions to Travel Plan.
+17. Travel Plan must generate genuinely mood-specific destination searches with separate Inside Country and Outside Country options.
+18. Do not create a separate Reminder dashboard feature. Keep reminder configuration in Settings and relevant feature workflows.
+19. Keep personal data local and preserve offline-first functionality.
+20. Test the entire application, not just the newly updated screens.
+
+Most importantly: implement the actual underlying functionality. Do not simply redesign screenshots or create attractive but nonfunctional UI. AURELIA must behave like a complete, stable, production-quality Android application.
