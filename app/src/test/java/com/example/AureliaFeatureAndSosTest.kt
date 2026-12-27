@@ -290,6 +290,9 @@ class AureliaFeatureAndSosTest {
 
     @Test
     fun `sos ui workflow handles trusted contacts invalid phone rapid taps cancel resume and direct sms permission safely`() {
+        // Robolectric has no real carrier; pre-granting avoids stacking its system permission UI
+        // over the Compose dialog while still exercising the app's no-telephony fallback.
+        Shadows.shadowOf(app).grantPermissions(Manifest.permission.SEND_SMS)
         composeRule.mainClock.advanceTimeBy(1600L)
         composeRule.waitForIdle()
 
