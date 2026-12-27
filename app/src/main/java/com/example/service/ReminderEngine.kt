@@ -1,5 +1,6 @@
 package com.example.service
 
+import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,12 +8,14 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -336,8 +339,15 @@ class ReminderReceiver : BroadcastReceiver() {
                             }
                             .build()
 
-                        runCatching {
-                            NotificationManagerCompat.from(context).notify(reminderId.toInt(), notification)
+                        val notificationsAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                            ContextCompat.checkSelfPermission(
+                                context,
+                                Manifest.permission.POST_NOTIFICATIONS
+                            ) == PackageManager.PERMISSION_GRANTED
+                        if (notificationsAllowed) {
+                            runCatching {
+                                NotificationManagerCompat.from(context).notify(reminderId.toInt(), notification)
+                            }
                         }
                     }
                 }
