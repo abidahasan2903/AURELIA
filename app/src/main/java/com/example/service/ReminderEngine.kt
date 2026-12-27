@@ -418,7 +418,14 @@ class JourneyCheckWorker(
                 .setAutoCancel(true)
                 .setContentIntent(openPi)
                 .build()
-            runCatching { NotificationManagerCompat.from(applicationContext).notify(9901, notification) }
+            val notificationsAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                ContextCompat.checkSelfPermission(
+                    applicationContext,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+            if (notificationsAllowed) {
+                runCatching { NotificationManagerCompat.from(applicationContext).notify(9901, notification) }
+            }
         }
         return Result.success()
     }
