@@ -310,7 +310,7 @@ class AureliaFeatureAndSosTest {
                     .getContactsOnce().any { it.name == "Amma" }
             }
         }
-        composeRule.onNodeWithTag("safe_lazy_list").performScrollToNode(hasText("Amma"))
+        composeRule.onNodeWithTag("safe_lazy_list").performScrollToNode(hasText("Amma", substring = true))
 
         // 2. Tap SOS -> verify countdown appears and Cancel SOS stops it cleanly
         composeRule.onNodeWithTag("safe_lazy_list").performScrollToNode(hasTestTag("sos_emergency_button"))
