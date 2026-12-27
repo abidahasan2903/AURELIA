@@ -192,7 +192,13 @@ class AureliaFeatureAndSosTest {
         assertNull(deniedSnap.mapsLink)
         val deniedMsg = helper.buildSosMessage(deniedSnap, "Blood O+")
         assertTrue(deniedMsg.contains("Location permission not granted"))
+        assertTrue(deniedMsg.contains("recipient will not receive coordinates"))
         assertTrue(deniedMsg.contains("Blood O+"))
+
+        // Approximate/coarse permission is still usable, but the returned accuracy is reported as-is.
+        Shadows.shadowOf(app).grantPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
+        assertTrue(helper.hasLocationPermission())
+        Shadows.shadowOf(app).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
 
         assertEquals(
             SosLaunchResult.NO_MESSAGING_APP,
@@ -225,9 +231,11 @@ class AureliaFeatureAndSosTest {
         @Suppress("DEPRECATION")
         shadowLm.setLastKnownLocation(LocationManager.GPS_PROVIDER, mockLoc)
         val okSnap = helper.fetchBestAvailableLocation()
-        assertEquals("https://maps.google.com/?q=23.8103,90.4125", okSnap.mapsLink)
+        assertEquals("https://www.google.com/maps?q=23.8103,90.4125", okSnap.mapsLink)
         val okMsg = helper.buildSosMessage(okSnap)
-        assertTrue(okMsg.contains("https://maps.google.com/?q=23.8103,90.4125"))
+        assertTrue(okMsg.contains("Latitude: 23.8103"))
+        assertTrue(okMsg.contains("Longitude: 90.4125"))
+        assertTrue(okMsg.contains("https://www.google.com/maps?q=23.8103,90.4125"))
 
         // 5. Register fake SMS receiver activity in Robolectric PackageManager -> verifies unencoded smsto: URI & safe launch
         val pm = Shadows.shadowOf(context.packageManager)
@@ -245,6 +253,33 @@ class AureliaFeatureAndSosTest {
         )
         val result = helper.launchSosMessaging(listOf("+8801712345678", "invalid", "+8801812345678"), okMsg, context)
         assertEquals(SosLaunchResult.OPENED_SMS_COMPOSER, result)
+    }
+
+    @Test
+    fun `sos message includes exact coordinates and clearly labels stale or invalid location`() {
+        val helper = SafetyLocationHelper(context)
+        val now = System.currentTimeMillis()
+        val lastKnown = com.example.service.LocationSnapshot(
+            latitude = 23.8103,
+            longitude = 90.4125,
+            accuracyMeters = 850f,
+            timestampMillis = now - 7 * 60_000L,
+            isLastKnownFallback = true,
+            statusNote = "Last known location (7m old, ±850m)"
+        )
+        val message = helper.buildSosMessage(lastKnown)
+        assertTrue(message.contains("Latitude: 23.8103"))
+        assertTrue(message.contains("Longitude: 90.4125"))
+        assertTrue(message.contains("Last known location (7m old, ±850m)"))
+        assertTrue(message.contains("approximately ±850 m"))
+        assertTrue(message.contains("https://www.google.com/maps?q=23.8103,90.4125"))
+
+        val invalid = lastKnown.copy(latitude = 91.0, isLastKnownFallback = false, statusNote = "Invalid location")
+        assertNull(invalid.mapsLink)
+        val invalidMessage = helper.buildSosMessage(invalid)
+        assertTrue(invalidMessage.contains("Location unavailable: Invalid location"))
+        assertFalse(invalidMessage.contains("Latitude:"))
+        assertFalse(invalidMessage.contains("google.com/maps?q="))
     }
 
     @Test

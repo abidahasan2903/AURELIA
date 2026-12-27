@@ -1,46 +1,52 @@
-# AURELIA
+# 🌸 AURELIA
 
-**A private, offline-first Android companion for style, wellness, planning, and personal organization.** AURELIA brings everyday tools together in one Jetpack Compose app, with local Room storage and optional features that request permissions only when used.
+**AURELIA is a private, offline-first Android companion for style, wellness, planning, personal organization, and safety.** It brings everyday tools together in one Jetpack Compose app, with personal records stored locally on the device.
 
-## 📲 Download for Android
+## ✨ Project purpose
 
-**[Download the latest AURELIA APK](https://github.com/abidahasan2903/AURELIA/releases/latest/download/Aurelia.apk)**
+AURELIA helps people organize routines and personal information in one place. Modules are designed to work locally; permissions are requested when a feature needs them.
 
-If no release exists yet, open the repository's **Actions** tab and wait for the first successful **Android CI and APK release** run. Then return here and download again. On your phone, open the APK and follow Android's prompt to allow installation from the browser or file manager you used. AURELIA requires Android 7.0 (API 24) or newer.
+## 👗 Style Studio
 
-The downloadable APK is signed with Android's debug key for direct GitHub distribution; it is not a Play Store production-signed package. Keep the same installation when updating. Uninstalling can remove local data, so create an in-app backup first.
+- Browse fashion catalogs across 13 categories and search collections.
+- Organize wardrobe photos, create outfit projects, and customize garment silhouettes, colors, patterns, and details.
+- Compose outfits and export an on-device preview board with vector garment illustrations, fabric shading, seams, and folds.
+- This is a local outfit planner, not camera-based or AI virtual try-on.
 
-## ✨ What AURELIA includes
+## 🚨 AURELIA SAFE and SOS
 
-- **Style Studio:** browse fashion catalogs, organize wardrobe photos into collections, customize garment silhouettes/colors/patterns/details, compose outfits, and export an on-device outfit preview board. The vector illustrations use fabric shading, seams, and folds; this is not a camera-based or AI virtual try-on.
-- **AURELIA SAFE:** keep trusted contacts, prepare an SOS message with available location details, open the SMS composer or emergency dialer, and set up Safe Journey check-ins.
+- Save and manage trusted emergency contacts.
+- Start an SOS preparation flow with a cancellable countdown, location status, contact validation, and duplicate-trigger protection.
+- The app requests the current device location asynchronously. It accepts a valid recent fix, reports its measured accuracy, and labels a last-known fallback with its age and accuracy.
+- The prepared message includes latitude, longitude, and a Google Maps link when coordinates are available. If location cannot be obtained, the message explicitly says coordinates are unavailable.
+- Open the SMS composer with the prepared message and contacts, or open the dialer for a user-reviewed call.
+- Safe Journey check-ins can raise a local notification when the expected arrival time passes.
+
+**Communication limits:** Android opens the SMS composer; AURELIA does not silently send SMS or confirm delivery. The dialer is opened for the user; AURELIA does not place an emergency call automatically. Location can be unavailable or less precise indoors, with permissions denied, or when device services are disabled. Do not use the app as a substitute for local emergency services.
+
+## 🎨 Other features
+
 - **Planning:** dashboard, calendar, tasks, reminders, recurring schedules, and travel plans.
 - **Wellness:** health and cycle logs, exercise tracking, nutrition planning, hydration, and reminders.
-- **Personal organization:** wallet with precise decimal accounting and exports, memories, personal space, notes, files, and voice recordings.
-- **Language and appearance:** English and বাংলা, light/dark appearance, and multiple color themes.
-- **Backup and restore:** export and restore versioned JSON data stored on your device.
+- **Personal organization:** wallet with decimal-safe accounting and exports, memories, notes, files, and voice recordings.
+- **Personalization:** English and বাংলা, light/dark appearance, and multiple color themes.
+- **Backup:** versioned JSON backup and restore for local app data.
 
-## 🆘 SOS behavior and limits
-
-SOS prepares a message and can open the phone's SMS app with recipient/message details. **It does not send SMS silently, place an emergency call automatically, or confirm message delivery.** The user reviews and sends from the messaging app. Location may be unavailable or stale when permissions, GPS, Google Play services, or network conditions limit a fix. Safe Journey reminders also depend on Android notification and background-work settings. Do not rely on AURELIA as a replacement for local emergency services.
-
-## 🔐 Data and permissions
-
-App records are stored locally using Room and DataStore. The repository does not configure a cloud account, Gemini service, or Firebase backend. Location is used by AURELIA SAFE, microphone access by the voice recorder, and notification/exact-alarm permissions by reminders and Safe Journey. Android's document/photo pickers provide user-selected media access; AURELIA does not request broad storage access.
-
-## 🧰 Technology
+## ⚙️ Technology
 
 - Kotlin, Jetpack Compose, Material 3, and MVVM
-- Room database (KSP) and DataStore
+- Room database with KSP and Jetpack DataStore
 - WorkManager, AlarmManager, Android Photo Picker, and Storage Access Framework
 - Google Play services location with Android `LocationManager` fallback
-- Robolectric and Compose UI tests
+- Robolectric and Compose UI regression tests
 
-## 🏗️ Build and run locally
+## 🔒 Privacy and permissions
 
-Requirements: Android Studio with JDK 21 and Android SDK platform 36.1/build tools 36.1.0. Open this repository in Android Studio and let Gradle sync, then run the `app` configuration on a device or emulator.
+App records are stored on-device using Room and DataStore. This repository does not configure a cloud account, Gemini service, or Firebase backend. AURELIA SAFE uses location access; the voice recorder uses microphone access; reminders and Safe Journey use notifications and scheduled work. Android's system pickers provide access to media and documents selected by the user. The app does not request broad storage access.
 
-From a terminal:
+## 🛠️ Build and verify
+
+Requirements: Android Studio with JDK 21 and Android SDK platform 36.1/build tools 36.1.0. Open the project in Android Studio, sync Gradle, and run the `app` configuration on an emulator or Android device.
 
 ```bash
 # Run unit and Robolectric tests
@@ -53,7 +59,9 @@ From a terminal:
 ./gradlew assembleDebug
 ```
 
-On Windows, use `gradlew.bat` in place of `./gradlew`. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. No API keys or local secrets are needed for the current app features.
+On Windows, use `gradlew.bat` in place of `./gradlew`. The local APK is written to `app/build/outputs/apk/debug/app-debug.apk`. No API keys or local secrets are needed for the current features.
+
+GitHub Actions runs tests, lint, APK build, and APK package/signature verification on pushes to `main`; it can also be started manually. The direct-distribution APK uses Android's debug signing key and is not a Play Store production-signed build. Allow installation from the browser or file manager when Android prompts. Export an in-app backup before uninstalling because removing the app can remove its local data.
 
 ## 🗂️ Repository map
 
@@ -63,13 +71,13 @@ app/src/main/java/com/example/
 ├── service/       reminders, safety/location, media, and export helpers
 └── ui/            Compose screens, navigation, themes, and Style Studio
 app/src/test/      unit, Robolectric, and Compose UI regression tests
-.github/workflows/ Android test, lint, APK build, and rolling release
+.github/workflows/ Android verification and rolling APK release
 ```
 
 ## 👩‍💻 Contributing
 
-Open an issue with reproduction steps for bugs or a focused proposal for enhancements. Pull requests should include relevant regression coverage and pass `testDebugUnitTest` and `lintDebug`.
+Report bugs with reproduction steps or open a focused enhancement proposal. Pull requests should include relevant regression coverage and pass `testDebugUnitTest` and `lintDebug`.
 
----
+## 📥 Download AURELIA
 
-**Direct APK link:** https://github.com/abidahasan2903/AURELIA/releases/latest/download/Aurelia.apk
+[📥 Download AURELIA](https://github.com/abidahasan2903/AURELIA/releases/latest/download/Aurelia.apk)

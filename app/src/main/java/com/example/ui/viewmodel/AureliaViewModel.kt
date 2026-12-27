@@ -22,6 +22,7 @@ import com.example.ui.fashion.OutfitSlot
 import com.example.ui.theme.AureliaAppTheme
 import com.example.ui.theme.DarkAppearanceMode
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -1056,8 +1057,13 @@ class AureliaViewModel(application: Application) : AndroidViewModel(application)
     fun deleteTrustedContact(id: Long) = viewModelScope.launch { repo.deleteContact(id) }
 
     fun refreshLocation() = viewModelScope.launch {
-        runCatching { safetyHelper.fetchBestAvailableLocation() }
-            .onSuccess { _lastLocation.value = it }
+        try {
+            _lastLocation.value = safetyHelper.fetchBestAvailableLocation()
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            emitMessage("Could not refresh location. Check location access and try again.")
+        }
     }
 
     fun dismissPreparedSos() {
@@ -1077,7 +1083,11 @@ class AureliaViewModel(application: Application) : AndroidViewModel(application)
         _isPreparingSos.value = true
         viewModelScope.launch {
             try {
-                val snap = runCatching { safetyHelper.fetchBestAvailableLocation() }.getOrElse {
+                val snap = try {
+                    safetyHelper.fetchBestAvailableLocation()
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
                     LocationSnapshot(
                         latitude = null,
                         longitude = null,
@@ -1088,9 +1098,13 @@ class AureliaViewModel(application: Application) : AndroidViewModel(application)
                     )
                 }
                 _lastLocation.value = snap
-                val contactsList = runCatching {
+                val contactsList = try {
                     repo.db.safetyDao().getContactsOnce()
-                }.getOrElse { trustedContacts.value }
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    trustedContacts.value
+                }
 
                 val sanitizedPairs = contactsList.map { it to safetyHelper.sanitizePhoneNumber(it.phone) }
                 val validPhones = sanitizedPairs.mapNotNull { it.second }.distinct()
@@ -1105,7 +1119,7 @@ class AureliaViewModel(application: Application) : AndroidViewModel(application)
                     hasMapsLink = snap.mapsLink != null
                 )
 
-                runCatching {
+                try {
                     repo.logSos(
                         SosLogEntity(
                             latitude = snap.latitude,
@@ -1116,11 +1130,17 @@ class AureliaViewModel(application: Application) : AndroidViewModel(application)
                             statusNote = "Prepared for SMS handoff (${snap.statusNote})"
                         )
                     )
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    emitMessage("SOS is prepared, but the safety log could not be saved.")
                 }
                 _preparedSos.value = payload
                 _lastPreparedSosSummary.value = payload
                 onPrepared(msg, validPhones)
-            } catch (_: Throwable) {
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
                 val fallbackMsg = safetyHelper.buildSosMessage(null, preferences.value.emergencyInfoCard)
                 val fallbackPayload = SosPreparedPayload(
                     message = fallbackMsg,

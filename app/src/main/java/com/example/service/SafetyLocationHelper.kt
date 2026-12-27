@@ -35,9 +35,14 @@ data class LocationSnapshot(
     val isLastKnownFallback: Boolean,
     val statusNote: String
 ) {
+    private val hasValidCoordinates: Boolean
+        get() = latitude != null && longitude != null &&
+            latitude.isFinite() && longitude.isFinite() &&
+            latitude in -90.0..90.0 && longitude in -180.0..180.0
+
     val mapsLink: String?
-        get() = if (latitude != null && longitude != null && latitude.isFinite() && longitude.isFinite()) {
-            "https://maps.google.com/?q=$latitude,$longitude"
+        get() = if (hasValidCoordinates) {
+            "https://www.google.com/maps?q=$latitude,$longitude"
         } else null
 }
 
@@ -48,6 +53,11 @@ enum class SosLaunchResult {
 }
 
 class SafetyLocationHelper(private val context: Context) {
+
+    private companion object {
+        const val MAX_CURRENT_FIX_AGE_MILLIS = 2 * 60_000L
+        const val MAX_FUTURE_FIX_SKEW_MILLIS = 30_000L
+    }
 
     fun hasLocationPermission(): Boolean {
         return runCatching {
@@ -84,9 +94,24 @@ class SafetyLocationHelper(private val context: Context) {
         if (loc == null) return false
         val lat = loc.latitude
         val lon = loc.longitude
+        val now = System.currentTimeMillis()
         return lat.isFinite() && lon.isFinite() &&
             lat in -90.0..90.0 && lon in -180.0..180.0 &&
+            loc.time > 0L && loc.time <= now + MAX_FUTURE_FIX_SKEW_MILLIS &&
             !(lat == 0.0 && lon == 0.0 && loc.accuracy == 0.0f)
+    }
+
+    private fun isRecentCurrentFix(location: Location, now: Long): Boolean {
+        if (location.time <= 0L) return false
+        val age = now - location.time
+        return age <= MAX_CURRENT_FIX_AGE_MILLIS && age >= -MAX_FUTURE_FIX_SKEW_MILLIS
+    }
+
+    private fun currentFixStatus(location: Location): String {
+        val accuracy = location.accuracy.takeIf { it.isFinite() && it >= 0f }
+            ?.let { "reported accuracy ±${it.toInt()}m" }
+            ?: "accuracy unavailable"
+        return "Current device location ($accuracy)"
     }
 
     @SuppressLint("MissingPermission")
@@ -129,15 +154,15 @@ class SafetyLocationHelper(private val context: Context) {
                 }
             }.getOrNull()
 
-            if (isValidLocation(fusedResult) && fusedResult != null) {
-                val acc = fusedResult.accuracy.takeIf { it.isFinite() && it >= 0f } ?: 0f
+            if (fusedResult != null && isValidLocation(fusedResult) && isRecentCurrentFix(fusedResult, now)) {
+                val acc = fusedResult.accuracy.takeIf { it.isFinite() && it >= 0f }
                 return LocationSnapshot(
                     latitude = fusedResult.latitude,
                     longitude = fusedResult.longitude,
                     accuracyMeters = acc,
-                    timestampMillis = fusedResult.time.takeIf { it > 0 } ?: now,
+                    timestampMillis = fusedResult.time,
                     isLastKnownFallback = false,
-                    statusNote = "Live GPS fix (±${acc.toInt()}m)"
+                    statusNote = currentFixStatus(fusedResult)
                 )
             }
         }
@@ -175,15 +200,15 @@ class SafetyLocationHelper(private val context: Context) {
                     }
                 }.getOrNull()
 
-                if (isValidLocation(compatResult) && compatResult != null) {
-                    val acc = compatResult.accuracy.takeIf { it.isFinite() && it >= 0f } ?: 0f
+                if (compatResult != null && isValidLocation(compatResult) && isRecentCurrentFix(compatResult, now)) {
+                    val acc = compatResult.accuracy.takeIf { it.isFinite() && it >= 0f }
                     return LocationSnapshot(
                         latitude = compatResult.latitude,
                         longitude = compatResult.longitude,
                         accuracyMeters = acc,
-                        timestampMillis = compatResult.time.takeIf { it > 0 } ?: now,
+                        timestampMillis = compatResult.time,
                         isLastKnownFallback = false,
-                        statusNote = "Live GPS fix (±${acc.toInt()}m)"
+                        statusNote = currentFixStatus(compatResult)
                     )
                 }
             }
@@ -246,13 +271,21 @@ class SafetyLocationHelper(private val context: Context) {
             statusNote = "Location unavailable"
         )
         val timeText = DateUtils.formatDateTime(System.currentTimeMillis())
-        val locPart = safeSnap.mapsLink ?: "Location unavailable (${safeSnap.statusNote})"
-        val ageWarning = if (safeSnap.isLastKnownFallback && safeSnap.mapsLink != null) {
-            " [${safeSnap.statusNote}]"
-        } else ""
+        val locationDetails = if (safeSnap.mapsLink != null && safeSnap.latitude != null && safeSnap.longitude != null) {
+            val accuracy = safeSnap.accuracyMeters
+                ?.takeIf { it.isFinite() && it >= 0f }
+                ?.let { "\nReported accuracy: approximately ±${it.toInt()} m" }
+                .orEmpty()
+            "📍 Location (${safeSnap.statusNote}):\n" +
+                "Latitude: ${safeSnap.latitude}\n" +
+                "Longitude: ${safeSnap.longitude}$accuracy\n" +
+                "🗺️ View on Google Maps: ${safeSnap.mapsLink}"
+        } else {
+            "📍 Location unavailable: ${safeSnap.statusNote}. The recipient will not receive coordinates."
+        }
         val trimmedNote = customNote?.trim().orEmpty()
         val extra = if (trimmedNote.isNotBlank()) "\nInfo: $trimmedNote" else ""
-        return "I need help. This is an emergency. My current location is: $locPart$ageWarning. Time: $timeText. Please contact me immediately.$extra"
+        return "🚨 EMERGENCY SOS ALERT!\n\nI need immediate assistance.\n\n$locationDetails\n\nTime: $timeText\nPlease contact me or provide assistance immediately.$extra"
     }
 
     private fun findActivity(ctx: Context): Activity? {
