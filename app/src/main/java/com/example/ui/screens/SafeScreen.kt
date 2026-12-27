@@ -36,7 +36,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.core.DateUtils
 import com.example.data.local.TrustedContactEntity
-import com.example.service.SosLaunchResult
+import com.example.service.DirectSosSmsResult
 import com.example.ui.components.AureliaCard
 import com.example.ui.components.AureliaEmptyState
 import com.example.ui.components.AureliaTopBar
@@ -89,6 +89,29 @@ fun SafeScreen(
     var hasLocationPerm by remember { mutableStateOf(vm.safetyHelper.hasLocationPermission()) }
     var isGpsEnabled by remember { mutableStateOf(vm.safetyHelper.isLocationProviderEnabled()) }
     var isOnline by remember { mutableStateOf(vm.safetyHelper.isNetworkOnline()) }
+    var smsSendStatus by remember { mutableStateOf<String?>(null) }
+
+    fun submitPreparedSos(payload: AureliaViewModel.SosPreparedPayload) {
+        smsSendStatus = when (val result = vm.sendPreparedSosDirect(payload)) {
+            DirectSosSmsResult.PermissionRequired -> "SMS permission is needed. Allow it, then tap Send SOS SMS."
+            DirectSosSmsResult.NoRecipients -> "Add at least one valid trusted contact before sending an SOS."
+            DirectSosSmsResult.UnsupportedDevice -> "This device does not support SMS messaging. Use Share or Emergency Dialer."
+            is DirectSosSmsResult.Submitted -> "Android accepted the SOS SMS for ${result.count} contact(s). Carrier delivery is not confirmed."
+            is DirectSosSmsResult.Partial -> "Android accepted ${result.submitted} SMS and failed ${result.failed}. Carrier delivery is not confirmed."
+            is DirectSosSmsResult.Failed -> "Could not submit the SOS SMS: ${result.reason}"
+        }
+    }
+
+    val smsPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val payload = preparedSos
+        if (granted && payload != null) {
+            submitPreparedSos(payload)
+        } else if (!granted) {
+            smsSendStatus = "SMS permission was not granted. No text was sent. You can allow it and retry."
+        }
+    }
 
     val beginSosCountdownOrPrepare: () -> Unit = {
         if (!isPreparingSos && countdownRemaining == null && preparedSos == null) {
@@ -267,6 +290,19 @@ fun SafeScreen(
             if (!isPreparingSos) {
                 vm.prepareAndTriggerSos()
             }
+        }
+    }
+
+    // A new confirmed SOS requests SMS permission once, then submits directly when granted.
+    // Reopening a prepared summary never triggers a second send automatically.
+    LaunchedEffect(preparedSos?.requestId) {
+        val payload = preparedSos ?: return@LaunchedEffect
+        smsSendStatus = null
+        if (!payload.autoSendOnCreate || !vm.claimSosAutoSend(payload.requestId)) return@LaunchedEffect
+        if (vm.safetyHelper.hasSmsPermission()) {
+            submitPreparedSos(payload)
+        } else {
+            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
         }
     }
 
@@ -656,21 +692,21 @@ fun SafeScreen(
         }
     }
 
-    // Prepared SOS Message Handoff Dialog
+    // Direct SOS SMS status and fallback actions
     preparedSos?.let { payload ->
         AlertDialog(
             onDismissRequest = { vm.dismissPreparedSos() },
             modifier = Modifier.testTag("sos_prepared_dialog"),
-            title = { Text("SOS Message Prepared") },
+            title = { Text("SOS Emergency Message") },
             text = {
                 Column(
                     modifier = Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        "Tap below to open your SMS app with this emergency message prefilled, or share via another messaging app.",
-                        style = MaterialTheme.typography.bodySmall
-                    )
+                    Text("A confirmed SOS sends this message directly to your trusted contacts after SMS permission is granted.", style = MaterialTheme.typography.bodySmall)
+                    smsSendStatus?.let { status ->
+                        Text(status, style = MaterialTheme.typography.bodyMedium, color = if (status.startsWith("Android accepted")) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, modifier = Modifier.testTag("sos_send_status"))
+                    }
                     Surface(
                         color = MaterialTheme.colorScheme.surfaceVariant,
                         shape = MaterialTheme.shapes.small,
@@ -689,7 +725,7 @@ fun SafeScreen(
                     )
                     if (payload.validPhones.isEmpty()) {
                         Text(
-                            "No valid trusted contact phone numbers saved yet — you can pick recipients inside SMS.",
+                            "No valid trusted contact phone numbers saved yet. Add a trusted contact before sending.",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.error
                         )
@@ -738,18 +774,14 @@ fun SafeScreen(
             confirmButton = {
                 Button(
                     onClick = {
-                        when (vm.safetyHelper.launchSosMessaging(payload.validPhones, payload.message, context)) {
-                            SosLaunchResult.OPENED_SMS_COMPOSER ->
-                                vm.emitMessage("SMS composer opened — tap Send in your SMS app to deliver.")
-                            SosLaunchResult.OPENED_SHARE_FALLBACK ->
-                                vm.emitMessage("SMS app unavailable — opened share chooser instead.")
-                            SosLaunchResult.NO_MESSAGING_APP ->
-                                vm.emitMessage("No SMS or messaging app available. Copy the message or use Emergency Dialer.")
+                        if (vm.safetyHelper.hasSmsPermission()) {
+                            submitPreparedSos(payload)
+                        } else {
+                            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
                         }
-                        vm.dismissPreparedSos()
                     },
                     modifier = Modifier.testTag("sos_open_sms_btn")
-                ) { Text(s.sendViaSmsApp) }
+                ) { Text("Send SOS SMS") }
             },
             dismissButton = {
                 TextButton(

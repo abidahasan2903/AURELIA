@@ -161,8 +161,17 @@ class AureliaViewModel(application: Application) : AndroidViewModel(application)
         val validPhones: List<String>,
         val invalidPhoneCount: Int,
         val locationStatus: String,
-        val hasMapsLink: Boolean
+        val hasMapsLink: Boolean,
+        val requestId: Long = System.nanoTime(),
+        val autoSendOnCreate: Boolean = true
     )
+
+    private val autoSendClaims = mutableSetOf<Long>()
+
+    @Synchronized
+    fun claimSosAutoSend(requestId: Long): Boolean = autoSendClaims.add(requestId)
+
+    fun sendPreparedSosDirect(payload: SosPreparedPayload) = safetyHelper.sendSosSmsDirect(payload.validPhones, payload.message)
 
     private val _lastLocation = MutableStateFlow<LocationSnapshot?>(null)
     val lastLocation: StateFlow<LocationSnapshot?> = _lastLocation.asStateFlow()
@@ -1071,7 +1080,10 @@ class AureliaViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun reopenLastPreparedSos() {
-        _preparedSos.value = _lastPreparedSosSummary.value
+        _preparedSos.value = _lastPreparedSosSummary.value?.copy(
+            requestId = System.nanoTime(),
+            autoSendOnCreate = false
+        )
     }
 
     fun clearLastPreparedSosSummary() {

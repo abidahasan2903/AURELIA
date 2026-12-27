@@ -13,6 +13,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.CancellationSignal
+import android.telephony.SmsManager
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import com.example.core.DateUtils
@@ -52,6 +53,16 @@ enum class SosLaunchResult {
     NO_MESSAGING_APP
 }
 
+/** SMS submission result. A successful return means Android accepted the request, not delivery. */
+sealed interface DirectSosSmsResult {
+    data object PermissionRequired : DirectSosSmsResult
+    data object NoRecipients : DirectSosSmsResult
+    data object UnsupportedDevice : DirectSosSmsResult
+    data class Submitted(val count: Int) : DirectSosSmsResult
+    data class Partial(val submitted: Int, val failed: Int) : DirectSosSmsResult
+    data class Failed(val reason: String) : DirectSosSmsResult
+}
+
 class SafetyLocationHelper(private val context: Context) {
 
     private companion object {
@@ -65,6 +76,51 @@ class SafetyLocationHelper(private val context: Context) {
             val coarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
             fine || coarse
         }.getOrDefault(false)
+    }
+
+    fun hasSmsPermission(): Boolean = runCatching {
+        ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
+    }.getOrDefault(false)
+
+    @SuppressLint("MissingPermission")
+    fun sendSosSmsDirect(phoneNumbers: List<String>, message: String): DirectSosSmsResult {
+        if (!hasSmsPermission()) return DirectSosSmsResult.PermissionRequired
+        val recipients = phoneNumbers.mapNotNull(::sanitizePhoneNumber).distinct()
+        if (recipients.isEmpty()) return DirectSosSmsResult.NoRecipients
+        val hasMessaging = runCatching {
+            context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY_MESSAGING)
+        }.getOrDefault(false)
+        if (!hasMessaging) return DirectSosSmsResult.UnsupportedDevice
+
+        return try {
+            @Suppress("DEPRECATION")
+            val smsManager = context.getSystemService(SmsManager::class.java) ?: SmsManager.getDefault()
+            val body = message.ifBlank { "I need help. This is an emergency." }
+            var submitted = 0
+            var failed = 0
+            recipients.forEach { recipient ->
+                try {
+                    val parts = smsManager.divideMessage(body)
+                    if (parts.size <= 1) {
+                        smsManager.sendTextMessage(recipient, null, body, null, null)
+                    } else {
+                        smsManager.sendMultipartTextMessage(recipient, null, parts, null, null)
+                    }
+                    submitted++
+                } catch (_: Exception) {
+                    failed++
+                }
+            }
+            when {
+                submitted == recipients.size -> DirectSosSmsResult.Submitted(submitted)
+                submitted > 0 -> DirectSosSmsResult.Partial(submitted, failed)
+                else -> DirectSosSmsResult.Failed("Android could not submit the SMS")
+            }
+        } catch (security: SecurityException) {
+            DirectSosSmsResult.PermissionRequired
+        } catch (error: Exception) {
+            DirectSosSmsResult.Failed(error.message ?: "Android could not submit the SMS")
+        }
     }
 
     fun isNetworkOnline(): Boolean {

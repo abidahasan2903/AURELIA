@@ -188,6 +188,12 @@ class AureliaFeatureAndSosTest {
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
         assertFalse(helper.hasLocationPermission())
+        Shadows.shadowOf(app).denyPermissions(Manifest.permission.SEND_SMS)
+        assertFalse(helper.hasSmsPermission())
+        assertEquals(
+            com.example.service.DirectSosSmsResult.PermissionRequired,
+            helper.sendSosSmsDirect(listOf("+8801712345678"), "Test only — do not send")
+        )
         val deniedSnap = helper.fetchBestAvailableLocation()
         assertNull(deniedSnap.mapsLink)
         val deniedMsg = helper.buildSosMessage(deniedSnap, "Blood O+")
@@ -283,7 +289,7 @@ class AureliaFeatureAndSosTest {
     }
 
     @Test
-    fun `sos ui workflow handles trusted contacts invalid phone rapid taps cancel resume and sms composer safely`() {
+    fun `sos ui workflow handles trusted contacts invalid phone rapid taps cancel resume and direct sms permission safely`() {
         composeRule.mainClock.advanceTimeBy(1600L)
         composeRule.waitForIdle()
 
@@ -338,17 +344,18 @@ class AureliaFeatureAndSosTest {
         composeRule.onNodeWithTag("sos_copy_message_btn").performScrollTo().performClick()
         composeRule.waitForIdle()
 
-        // 4. Tap Open SMS Composer (even when no SMS app exists) -> no crash, closes dialog & retains retry card
+        // 4. Without SEND_SMS permission, direct send must not open another app or dismiss the message.
         composeRule.onNodeWithTag("sos_open_sms_btn").performClick()
-        composeRule.mainClock.advanceTimeBy(4500L)
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("sos_prepared_dialog").assertDoesNotExist()
+        composeRule.onNodeWithTag("sos_prepared_dialog").assertIsDisplayed()
+        composeRule.onNodeWithTag("sos_dismiss_dialog_btn").performClick()
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("safe_lazy_list").performScrollToIndex(2)
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("sos_last_prepared_card").assertIsDisplayed()
         composeRule.onNodeWithTag("reopen_prepared_sos_btn").assertIsDisplayed()
 
-        // 5. Simulate Activity pause/resume returning from background/SMS app -> remains responsive with no crash
+        // 5. Activity pause/resume does not auto-send a reopened SOS summary.
         composeRule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
         composeRule.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
         composeRule.waitForIdle()

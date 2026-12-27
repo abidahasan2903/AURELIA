@@ -19,10 +19,11 @@ AURELIA helps people organize routines and personal information in one place. Mo
 - Start an SOS preparation flow with a cancellable countdown, location status, contact validation, and duplicate-trigger protection.
 - The app requests the current device location asynchronously. It accepts a valid recent fix, reports its measured accuracy, and labels a last-known fallback with its age and accuracy.
 - The prepared message includes latitude, longitude, and a Google Maps link when coordinates are available. If location cannot be obtained, the message explicitly says coordinates are unavailable.
-- Open the SMS composer with the prepared message and contacts, or open the dialer for a user-reviewed call.
+- After the one-time Android SMS permission grant, submit the prepared alert directly to each valid trusted contact; reopening a saved summary does not send it again. The permission prompt appears only when needed.
+- Open the dialer for a user-reviewed call.
 - Safe Journey check-ins can raise a local notification when the expected arrival time passes.
 
-**Communication limits:** Android opens the SMS composer; AURELIA does not silently send SMS or confirm delivery. The dialer is opened for the user; AURELIA does not place an emergency call automatically. Location can be unavailable or less precise indoors, with permissions denied, or when device services are disabled. Do not use the app as a substitute for local emergency services.
+**Communication limits:** The app submits SMS using Android's `SmsManager` after the user grants `SEND_SMS`; it does not open a messaging composer. Android accepting a send request is not confirmation that the carrier delivered it. Dual-SIM defaults, mobile service, carrier support, and device SMS capability can affect sending. The dialer is opened for the user; AURELIA does not place an emergency call automatically. Google Play restricts SMS permission use to eligible/default SMS or Assistant handlers, so this direct-send feature is for GitHub APK distribution and is not configured for Play Store publication. Location can be unavailable or less precise indoors, with permissions denied, or when device services are disabled. Do not use the app as a substitute for local emergency services.
 
 ## 🎨 Other features
 
@@ -42,7 +43,7 @@ AURELIA helps people organize routines and personal information in one place. Mo
 
 ## 🔒 Privacy and permissions
 
-App records are stored on-device using Room and DataStore. This repository does not configure a cloud account, Gemini service, or Firebase backend. AURELIA SAFE uses location access; the voice recorder uses microphone access; reminders and Safe Journey use notifications and scheduled work. Android's system pickers provide access to media and documents selected by the user. The app does not request broad storage access.
+App records are stored on-device using Room and DataStore. This repository does not configure a cloud account, Gemini service, or Firebase backend. AURELIA SAFE uses location access and, after the user grants Android's SMS permission, can submit SOS texts directly to saved trusted contacts without opening a messaging app. Permission denial stops sending; Android's acceptance is not proof of carrier delivery. The voice recorder uses microphone access; reminders and Safe Journey use notifications and scheduled work. Android's system pickers provide access to media and documents selected by the user. The app does not request broad storage access. Google Play restricts SMS permissions to eligible/default SMS or Assistant handlers, so this direct-send build is intended for GitHub APK distribution and is not configured as a Play Store app.
 
 ## 🛠️ Build and verify
 
