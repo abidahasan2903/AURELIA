@@ -53,8 +53,8 @@ jobs:
           set -euo pipefail
           apk="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$apk"
-          apksigner verify "$apk"
-          aapt dump badging "$apk" | grep -F "package: name='com.aistudio.aurelia.xkmqzp'"
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/36.1.0/aapt" dump badging "$apk" | grep -F "package: name='com.aistudio.aurelia.xkmqzp'"
           mkdir -p release
           cp "$apk" release/Aurelia.apk
 
