@@ -38,7 +38,7 @@ App records are stored locally using Room and DataStore. The repository does not
 
 ## 🏗️ Build and run locally
 
-Requirements: Android Studio with JDK 17 and Android SDK platform 36.1/build tools 36.1.0. Open this repository in Android Studio and let Gradle sync, then run the `app` configuration on a device or emulator.
+Requirements: Android Studio with JDK 21 and Android SDK platform 36.1/build tools 36.1.0. Open this repository in Android Studio and let Gradle sync, then run the `app` configuration on a device or emulator.
 
 From a terminal:
 
