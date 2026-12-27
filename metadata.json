@@ -1,6 +1,6 @@
 {
   "name": "AURELIA",
-  "description": "AURELIA: Complete offline-first women's lifestyle, wellness, style studio, finance, calendar, tasks, memories, and personal safety companion.",
+  "description": "AURELIA is an offline-first Android companion for style, wellness, planning, personal organization, and safety.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

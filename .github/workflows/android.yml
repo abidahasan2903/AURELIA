@@ -1,0 +1,78 @@
+name: Android CI and APK release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aurelia-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-36.1" "build-tools;36.1.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+
+      - name: Run unit and Robolectric tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Run Android lint
+        run: ./gradlew --no-daemon lintDebug
+
+      - name: Build installable debug APK
+        run: ./gradlew --no-daemon assembleDebug -PaureliaVersionCode=${{ github.run_number }} -PaureliaVersionName=1.0.${{ github.run_number }}
+
+      - name: Verify APK and prepare release asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$apk"
+          apksigner verify "$apk"
+          aapt dump badging "$apk" | grep -F "package: name='com.aistudio.aurelia.xkmqzp'"
+          mkdir -p release
+          cp "$apk" release/Aurelia.apk
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AURELIA-Android-APK
+          path: release/Aurelia.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish latest APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: AURELIA for Android (latest)
+          body: |
+            Installable Android APK built from `${{ github.sha }}` after Robolectric tests and Android lint.
+
+            This APK uses Android's debug signing key for direct GitHub distribution. It is not a Play Store production-signed build. Android may ask you to allow installs from your browser or file manager. Export your in-app backup before uninstalling or replacing an installation because local app data can be removed.
+          files: release/Aurelia.apk
+          make_latest: true
+          prerelease: false

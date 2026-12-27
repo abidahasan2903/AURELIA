@@ -1,57 +1,75 @@
 # AURELIA
 
-> *"Your Life, Your Dreams, Your Choices — Your Trusted Companion Through Every Chapter."*
+**A private, offline-first Android companion for style, wellness, planning, and personal organization.** AURELIA brings everyday tools together in one Jetpack Compose app, with local Room storage and optional features that request permissions only when used.
 
-AURELIA is a complete, offline-first, privacy-focused women's lifestyle, wellness, personal management, fashion, finance, memories, and personal safety Android application built with Kotlin and Jetpack Compose.
+## 📲 Download for Android
 
-## Zero Authentication & Zero App Lock Promise
-AURELIA opens **directly to your Dashboard** with:
-- No login, sign up, or account creation
-- No OTP, email, or phone verification
-- No PIN, password, pattern lock, or biometric lock screen
-- 100% local on-device storage with optional local personalization profile
+**[Download the latest AURELIA APK](https://github.com/abidahasan2903/AURELIA/releases/latest/download/Aurelia.apk)**
 
-## Implemented Modules
-1. **Dashboard**: Personalized greeting, current date, customizable widgets (Today's Tasks, Upcoming Reminders, Upcoming Events, Wellness & Hydration, Recent Memories), quick actions, and module hub.
-2. **My Style Studio**: 13 fashion categories, catalog search, Android Photo Picker & Share (`ACTION_SEND`) wardrobe import, Outfit Projects across 9 occasions, and **GENERATE MY OUTFIT** composing an honest on-device Local Outfit Preview Board PNG.
-3. **My Health Care**: Private menstrual cycle tracker, period calendar distinguishing recorded vs estimated dates, irregular cycle support, symptoms/mood/sleep logs, personal care reminders, educational wellness library, and PDF Health Report export.
-4. **My Exercise**: 9 workout categories, duration/sets/reps/rest configuration, multi-media attachments (images, videos with playback, PDFs), live interactive workout timer with pause/resume, streaks, and daily reminders.
-5. **My Nutrition**: Meal planner & food charts, media/PDF attachments, customizable hydration tracker (`ml`, `glass`, `oz`), meal/water reminders, and automatic grocery shopping list builder.
-6. **My Wallet**: `BigDecimal`-accurate Income & Expense tracker, receipt photo attachments, Donut category breakdown chart, monthly & category budgets with warnings, savings goals, recurring schedules separated from actuals, and CSV/PDF export.
-7. **My Memory**: Scrapbook-inspired albums, multi-photo/video timeline, tags, favorites, search, and slideshow mode.
-8. **My Personal Space**: Colored folders, Storage Access Framework document uploads (PDF, Office, TXT, media), rich notes, **real `MediaRecorder` Voice Recorder** (start/pause/resume/stop/save/rename/play), and Recycle Bin.
-9. **My Calendar**: Signature soft-pink digital planner across all 5 themes, Month/Week/Day/Events views, Birthday & Anniversary countdowns, yearly recurrence, conflict detection, and one-tap Task creation.
-10. **My Tasks**: Priority/category filters, checklists/subtasks, repeat rules, overdue detection, snooze/reschedule, and completion percentage.
-11. **AURELIA SAFE**: Trusted contacts, prominent SOS button with optional cancellation countdown & Test Mode, live GPS / last-known location fallback (`FusedLocationProviderClient` + `LocationManager`), network status indicator, prefilled SMS composer (`ACTION_SENDTO`) & Emergency Dialer (`ACTION_DIAL`), and Safe Journey check-in tracker via WorkManager.
-12. **Centralized Reminder Engine**: Shared `AlarmManager` + `WorkManager` engine with reboot/timezone recovery, master toggle, vibration, custom notification audio picker, default sound fallback, and notification action buttons (Complete / Snooze / Dismiss).
-13. **Settings, Localization & Backup**: 5 themes (*Royal Lavender*, *Blurry Magenta*, *Mint Blossom*, *Soft Cream*, *Powder Blue*), Light & Dark appearance, complete **English & বাংলা** localization, storage breakdown, and versioned JSON Backup & Restore with validation and duplicate prevention.
+If no release exists yet, open the repository's **Actions** tab and wait for the first successful **Android CI and APK release** run. Then return here and download again. On your phone, open the APK and follow Android's prompt to allow installation from the browser or file manager you used. AURELIA requires Android 7.0 (API 24) or newer.
 
-## Architecture & Technologies
-- **UI**: Jetpack Compose + Material 3 + Adaptive `NavigationBar` / `NavigationRail`
-- **Architecture**: MVVM (`AureliaViewModel`) + Repository (`AureliaRepository`)
-- **Database**: Room (`AureliaDatabase`, 24 normalized entities) + KSP
-- **Preferences**: Jetpack DataStore
-- **Background & Alarms**: `AlarmManager`, `BroadcastReceiver`, `WorkManager`
-- **Media**: Android Photo Picker (`PickVisualMedia`), SAF (`OpenDocument`), `MediaRecorder`, `MediaPlayer`, `VideoView`, `PdfDocument`, `FileProvider`
+The downloadable APK is signed with Android's debug key for direct GitHub distribution; it is not a Play Store production-signed package. Keep the same installation when updating. Uninstalling can remove local data, so create an in-app backup first.
 
-## Permissions & Privacy
-Permissions are requested only when activating the specific feature:
-- `POST_NOTIFICATIONS` / `SCHEDULE_EXACT_ALARM` / `RECEIVE_BOOT_COMPLETED` / `VIBRATE`: Reminders & Safe Journey check-ins
-- `RECORD_AUDIO`: Voice Recorder in My Personal Space
-- `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`: AURELIA SAFE SOS & location snapshot
-- Zero broad storage permissions (`READ_EXTERNAL_STORAGE` / `READ_MEDIA_*` are never requested)
+## ✨ What AURELIA includes
 
-## Build & Testing Instructions
+- **Style Studio:** browse fashion catalogs, organize wardrobe photos into collections, customize garment silhouettes/colors/patterns/details, compose outfits, and export an on-device outfit preview board. The vector illustrations use fabric shading, seams, and folds; this is not a camera-based or AI virtual try-on.
+- **AURELIA SAFE:** keep trusted contacts, prepare an SOS message with available location details, open the SMS composer or emergency dialer, and set up Safe Journey check-ins.
+- **Planning:** dashboard, calendar, tasks, reminders, recurring schedules, and travel plans.
+- **Wellness:** health and cycle logs, exercise tracking, nutrition planning, hydration, and reminders.
+- **Personal organization:** wallet with precise decimal accounting and exports, memories, personal space, notes, files, and voice recordings.
+- **Language and appearance:** English and বাংলা, light/dark appearance, and multiple color themes.
+- **Backup and restore:** export and restore versioned JSON data stored on your device.
+
+## 🆘 SOS behavior and limits
+
+SOS prepares a message and can open the phone's SMS app with recipient/message details. **It does not send SMS silently, place an emergency call automatically, or confirm message delivery.** The user reviews and sends from the messaging app. Location may be unavailable or stale when permissions, GPS, Google Play services, or network conditions limit a fix. Safe Journey reminders also depend on Android notification and background-work settings. Do not rely on AURELIA as a replacement for local emergency services.
+
+## 🔐 Data and permissions
+
+App records are stored locally using Room and DataStore. The repository does not configure a cloud account, Gemini service, or Firebase backend. Location is used by AURELIA SAFE, microphone access by the voice recorder, and notification/exact-alarm permissions by reminders and Safe Journey. Android's document/photo pickers provide user-selected media access; AURELIA does not request broad storage access.
+
+## 🧰 Technology
+
+- Kotlin, Jetpack Compose, Material 3, and MVVM
+- Room database (KSP) and DataStore
+- WorkManager, AlarmManager, Android Photo Picker, and Storage Access Framework
+- Google Play services location with Android `LocationManager` fallback
+- Robolectric and Compose UI tests
+
+## 🏗️ Build and run locally
+
+Requirements: Android Studio with JDK 17 and Android SDK platform 36.1/build tools 36.1.0. Open this repository in Android Studio and let Gradle sync, then run the `app` configuration on a device or emulator.
+
+From a terminal:
+
 ```bash
-# Run unit & Robolectric tests
-gradle :app:testDebugUnitTest
+# Run unit and Robolectric tests
+./gradlew testDebugUnitTest
 
-# Build debug APK
-gradle :app:assembleDebug
+# Run Android lint
+./gradlew lintDebug
+
+# Build an installable debug APK
+./gradlew assembleDebug
 ```
-Debug APK output path: `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Platform & External Limitations
-- **Virtual Try-On**: No external AI server is bundled; `GENERATE MY OUTFIT` transparently generates an on-device Local Outfit Preview Board.
-- **Emergency SMS**: Respecting Google Play policy, AURELIA SAFE opens the device SMS composer (`ACTION_SENDTO`) prefilled with your message and location link rather than silently sending background SMS; it cannot guarantee cellular delivery or emergency response.
-- **Exact Alarms**: On Android 12+, if exact alarm permission is denied by the user, the engine falls back to `setAndAllowWhileIdle` and `WorkManager`.
+On Windows, use `gradlew.bat` in place of `./gradlew`. The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. No API keys or local secrets are needed for the current app features.
+
+## 🗂️ Repository map
+
+```text
+app/src/main/java/com/example/
+├── data/          Room entities, DAOs, repositories, and preferences
+├── service/       reminders, safety/location, media, and export helpers
+└── ui/            Compose screens, navigation, themes, and Style Studio
+app/src/test/      unit, Robolectric, and Compose UI regression tests
+.github/workflows/ Android test, lint, APK build, and rolling release
+```
+
+## 👩‍💻 Contributing
+
+Open an issue with reproduction steps for bugs or a focused proposal for enhancements. Pull requests should include relevant regression coverage and pass `testDebugUnitTest` and `lintDebug`.
+
+---
+
+**Direct APK link:** https://github.com/abidahasan2903/AURELIA/releases/latest/download/Aurelia.apk

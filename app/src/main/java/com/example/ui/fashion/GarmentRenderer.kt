@@ -470,6 +470,30 @@ object GarmentVectorEngine {
         }
         canvas.drawRect(tx(50f + waistHalfW - 4f), ty(topY), tx(85f), ty(hemY + 5f), sideShade)
 
+        // Soft, curved fabric highlights add depth while keeping every silhouette readable.
+        // Draw inside the fabric clip so the folds can never spill beyond the garment edge.
+        val foldHighlight = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.35f * scale
+            strokeCap = Paint.Cap.ROUND
+            color = highlightColor
+            alpha = 82
+        }
+        val foldShade = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 1.1f * scale
+            strokeCap = Paint.Cap.ROUND
+            color = shadeColor
+            alpha = 64
+        }
+        val folds = listOf(
+            Path().apply { moveTo(50f, topY + 15f); cubicTo(47f, waistY - 7f, 47f, waistY + 2f, 49f, hemY - 4f) },
+            Path().apply { moveTo(50f, topY + 15f); cubicTo(53f, waistY - 7f, 53f, waistY + 2f, 51f, hemY - 4f) },
+            Path().apply { moveTo(34f, waistY + 2f); cubicTo(39f, waistY + 7f, 42f, waistY + 7f, 45f, waistY + 4f) },
+            Path().apply { moveTo(66f, waistY + 2f); cubicTo(61f, waistY + 7f, 58f, waistY + 7f, 55f, waistY + 4f) }
+        )
+        folds.forEachIndexed { index, fold -> canvas.drawPath(tPath(fold), if (index < 2) foldHighlight else foldShade) }
+
         // Ribbed hem/cuff band for sweaters/cardigans
         if (hem == HemStyle.RIBBED_TRIM) {
             val ribBandPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = shadeColor; alpha = 110 }
