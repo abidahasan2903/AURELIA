@@ -44,6 +44,17 @@ jobs:
       - name: Run Android lint
         run: ./gradlew --no-daemon lintDebug
 
+      - name: Run SOS smoke test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -no-audio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: ./gradlew --no-daemon connectedDebugAndroidTest
+
       - name: Build installable debug APK
         run: ./gradlew --no-daemon assembleDebug -PaureliaVersionCode=${{ github.run_number }} -PaureliaVersionName=1.0.${{ github.run_number }}
 
@@ -72,7 +83,7 @@ jobs:
           tag_name: android-latest
           name: AURELIA for Android (latest)
           body: |
-            Installable Android APK built from `${{ github.sha }}` after Robolectric tests and Android lint.
+            Installable Android APK built from `${{ github.sha }}` after Robolectric tests, Android lint, and an Android emulator SOS smoke test.
 
             This APK uses Android's debug signing key for direct GitHub distribution. It is not a Play Store production-signed build. Android may ask you to allow installs from your browser or file manager. Export your in-app backup before uninstalling or replacing an installation because local app data can be removed.
           files: release/Aurelia.apk

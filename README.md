@@ -61,7 +61,7 @@ Requirements: Android Studio with JDK 21 and Android SDK platform 36.1/build too
 
 On Windows, use `gradlew.bat` in place of `./gradlew`. The local APK is written to `app/build/outputs/apk/debug/app-debug.apk`. No API keys or local secrets are needed for the current features.
 
-GitHub Actions runs tests, lint, APK build, and APK package/signature verification on pushes to `main`; it can also be started manually. The direct-distribution APK uses Android's debug signing key and is not a Play Store production-signed build. Allow installation from the browser or file manager when Android prompts. Export an in-app backup before uninstalling because removing the app can remove its local data.
+GitHub Actions runs unit/Robolectric tests, lint, an Android emulator SOS screen/countdown/cancel smoke test, APK build, and APK package/signature verification on pushes to `main`; it can also be started manually. The emulator test does not send an SMS or place a call. The direct-distribution APK uses Android's debug signing key and is not a Play Store production-signed build. Allow installation from the browser or file manager when Android prompts. Export an in-app backup before uninstalling because removing the app can remove its local data.
 
 ## 🗂️ Repository map
 
