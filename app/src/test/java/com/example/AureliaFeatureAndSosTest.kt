@@ -305,8 +305,12 @@ class AureliaFeatureAndSosTest {
         composeRule.onNodeWithTag("contact_phone_input").performScrollTo().performTextInput("4567890")
         composeRule.onNodeWithTag("save_contact_btn").performClick()
         composeRule.waitUntil(timeoutMillis = 5000L) {
-            composeRule.onAllNodesWithText("Amma", substring = true).fetchSemanticsNodes().isNotEmpty()
+            runBlocking(Dispatchers.IO) {
+                AureliaDatabase.getInstance(context).safetyDao()
+                    .getContactsOnce().any { it.name == "Amma" }
+            }
         }
+        composeRule.onNodeWithTag("safe_lazy_list").performScrollToNode(hasText("Amma"))
 
         // 2. Tap SOS -> verify countdown appears and Cancel SOS stops it cleanly
         composeRule.onNodeWithTag("safe_lazy_list").performScrollToNode(hasTestTag("sos_emergency_button"))
