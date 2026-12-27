@@ -113,6 +113,16 @@ fun SafeScreen(
         }
     }
 
+    fun requestSmsPermissionSafely() {
+        try {
+            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+        } catch (_: IllegalStateException) {
+            smsSendStatus = "Android could not open the SMS permission prompt. Return to this screen and try again."
+        } catch (_: RuntimeException) {
+            smsSendStatus = "SMS permission is unavailable right now. Return to this screen and try again."
+        }
+    }
+
     val beginSosCountdownOrPrepare: () -> Unit = {
         if (!isPreparingSos && countdownRemaining == null && preparedSos == null) {
             if (prefs.sosConfirmEnabled) {
@@ -295,14 +305,15 @@ fun SafeScreen(
 
     // A new confirmed SOS requests SMS permission once, then submits directly when granted.
     // Reopening a prepared summary never triggers a second send automatically.
-    LaunchedEffect(preparedSos?.requestId) {
+    LaunchedEffect(preparedSos?.requestId, isLifecycleResumed) {
         val payload = preparedSos ?: return@LaunchedEffect
+        if (!isLifecycleResumed) return@LaunchedEffect
         smsSendStatus = null
         if (!payload.autoSendOnCreate || !vm.claimSosAutoSend(payload.requestId)) return@LaunchedEffect
         if (vm.safetyHelper.hasSmsPermission()) {
             submitPreparedSos(payload)
         } else {
-            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+            requestSmsPermissionSafely()
         }
     }
 
@@ -777,7 +788,7 @@ fun SafeScreen(
                         if (vm.safetyHelper.hasSmsPermission()) {
                             submitPreparedSos(payload)
                         } else {
-                            smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
+                            requestSmsPermissionSafely()
                         }
                     },
                     modifier = Modifier.testTag("sos_open_sms_btn")
