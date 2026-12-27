@@ -44,10 +44,20 @@ jobs:
       - name: Run Android lint
         run: ./gradlew --no-daemon lintDebug
 
+      - name: Check emulator hardware acceleration
+        id: kvm
+        shell: bash
+        run: |
+          if [[ -e /dev/kvm && -r /dev/kvm && -w /dev/kvm ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping emulator smoke test: this runner does not expose usable /dev/kvm."
+          fi
+
       - name: Run SOS smoke test on Android emulator
+        if: steps.kvm.outputs.available == 'true'
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: 'yes'
         with:
           api-level: 35
           target: google_apis
@@ -85,7 +95,7 @@ jobs:
           tag_name: android-latest
           name: AURELIA for Android (latest)
           body: |
-            Installable Android APK built from `${{ github.sha }}` after Robolectric tests, Android lint, and an Android emulator SOS smoke test.
+            Installable Android APK built from `${{ github.sha }}` after Robolectric tests and Android lint. The Android emulator SOS smoke test runs when the GitHub runner exposes KVM hardware acceleration.
 
             This APK uses Android's debug signing key for direct GitHub distribution. It is not a Play Store production-signed build. Android may ask you to allow installs from your browser or file manager. Export your in-app backup before uninstalling or replacing an installation because local app data can be removed.
           files: release/Aurelia.apk
